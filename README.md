@@ -1,6 +1,6 @@
 # AsalSite
 
-Personal website for Asal, a French language teacher — and, over time, a companion app to help you learn French. Currently a plain static scaffold (HTML, CSS, vanilla JavaScript) with placeholder content: no build step, dependencies, or backend yet. Features will be added step by step.
+Personal website for Asal Mahtab, a French language teacher, and a planned companion app to help learners practise French. Currently a plain static scaffold (HTML, CSS, vanilla JavaScript) with placeholder content: no build step, dependencies, or backend yet. Plans: [docs/PRODUCT.md](docs/PRODUCT.md) (scope, sharing defaults, roadmap), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (stack, i18n, events, dashboard, sharing), [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) (self-hosted test VM). Features will be added step by step.
 
 ## Preview locally
 
@@ -24,6 +24,9 @@ AsalSite/
 │   ├── ocasal.sh            # OpenCode launcher (installed as `ocasal`)
 │   └── check-links.py       # relative Markdown link checker
 ├── docs/
+│   ├── PRODUCT.md           # product scope, sharing defaults, roadmap
+│   ├── ARCHITECTURE.md      # stack, i18n, events, dashboard, sharing, auth plan
+│   ├── DEPLOYMENT.md        # test VM layout and ports for self-hosting
 │   └── AUDIT.md             # OpenCode tooling and agent-security notes
 ├── .agents/skills/          # project-scoped UI/motion skills (pinned)
 ├── .opencode/agents/        # read-only project subagents
@@ -61,7 +64,7 @@ The installed command lives at `~/.local/bin/ocasal` and is a copy of `scripts/o
 - **Project subagents (`.opencode/agents/`):** read-only `reviewer`, `security-auditor`, `docs-sync-auditor`, `ui-critic`. Invocation triggers are in [AGENTS.md](AGENTS.md).
 - **Hardened local policy (`.opencode/opencode.jsonc`, tracked):** allowlists the local `searxng` MCP, built-in/installed plugins, reviewed skills, built-in `explore`/`general` subagents, and the four project subagents; denies `webfetch`/`websearch`, external directories except `/tmp/opencode/*`, sensitive credential paths, destructive/exfiltration shell commands, inline interpreter/eval tricks, and locks edit tools out of `.opencode/`, `.agents/`, `.git/`, `.github/`, and OpenCode config files. Non-destructive git (`status`/`diff`/`log`/`show`/`add`/`commit`/`fetch`/`pull`/`push`) is allowed; destructive git and `clone`/`remote`/`submodule`/`config` stay denied. Edit it only outside OpenCode; it is defense-in-depth, not an OS sandbox (the shell tool can bypass patterns) — see [docs/AUDIT.md](docs/AUDIT.md).
 - **Machine-level plugins (global user config, not repo requirements):** codebase-index, Visual Inspector (`/inspect`), and Design System (`/design-system*`); MCP `searxng`; Google Chrome at `/usr/bin/google-chrome` for visual verification.
-- Only `.opencode/index/` (runtime index cache) is gitignored; the policy, agents, skills, and `skills-lock.json` are tracked.
+- Of the OpenCode tooling paths, only `.opencode/index/` (runtime index cache) is gitignored; the policy, agents, skills, and `skills-lock.json` are tracked.
 
 ## Documentation
 
@@ -70,6 +73,9 @@ The installed command lives at `~/.local/bin/ocasal` and is a copy of `scripts/o
 | [README.md](README.md) | Overview, layout, preview/checks, tooling |
 | [AGENTS.md](AGENTS.md) | Agent workflow, trust boundary, constraints, subagents |
 | [AIHelper.md](AIHelper.md) | Compact orientation index for AI agents |
+| [docs/PRODUCT.md](docs/PRODUCT.md) | Product scope, learner features, sharing defaults, roadmap, open decisions |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Technical plan: dependency policy, i18n/content, events, dashboard, sharing, backend |
+| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Test VM details, planned AsalSite layout/ports, deploy checklist, production gaps |
 | [docs/AUDIT.md](docs/AUDIT.md) | OpenCode tooling/agent-security notes, policy limits, injection threat model |
 
 ## License
@@ -78,4 +84,4 @@ Licensed under [Creative Commons Attribution-NonCommercial 4.0 International (CC
 
 ## Privacy
 
-This site introduces a teacher and will host learning features, so avoid third-party trackers, analytics, ad/embed scripts, or collecting personal data from visitors or students without the owner's explicit approval. Keep any future secrets server-side and treat user/lesson content as untrusted input.
+This site introduces a teacher and will host learning features, so avoid third-party trackers, analytics, ad/embed scripts, or collecting visitor/student data beyond the approved plans ([docs/PRODUCT.md](docs/PRODUCT.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)) without the owner's explicit approval. Keep secrets server-side and treat user/lesson content as untrusted input.

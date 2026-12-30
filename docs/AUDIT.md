@@ -23,7 +23,7 @@ Mitigations in this repo:
   `socat`, etc. are shell-denied) to shrink network/exfiltration paths.
 - **Self-locked policy:** edit tools are denied on `.opencode/`, `.agents/`, `.git/`, `.github/`,
   and OpenCode config files (relative and absolute forms). The policy file itself is tracked in git
-  (`.opencode/index/` is the only ignored path), so changes are reviewable. The edit-tool lock is
+  (`.opencode/index/` is the only ignored tooling path), so changes are reviewable. The edit-tool lock is
   real, but shell pattern denies for the same paths are friction only (see Limits).
 - **Filesystem and shell limits:** file tools deny external directories except `/tmp/opencode/*`,
   secret/key extensions (`*.pem`, `*.key`, `*.p12`, `*.pfx`, `*.jks`, `*.tfstate*`, `id_rsa*`,
@@ -40,7 +40,9 @@ Mitigations in this repo:
 - **Read-only subagents:** `reviewer`, `security-auditor`, `docs-sync-auditor`, `ui-critic` deny
   edit tools and nested subagents; the parent applies fixes after review.
 - **Privacy by default:** no third-party trackers/embeds or personal-data collection without
-  explicit owner approval; secrets stay server-side if a backend is added later.
+  explicit owner approval; secrets stay server-side. The approved backend/auth plan is in
+  [ARCHITECTURE.md](ARCHITECTURE.md) and [DEPLOYMENT.md](DEPLOYMENT.md); revisit this audit before
+  implementing it.
 
 ### Limits and residual risks (do not over-trust the policy)
 
