@@ -2,10 +2,11 @@
 
 Status: product plan approved 2026-12-30; Phase 1 in progress — bilingual teacher page built
 with draft copy and deployed as a static preview on the lab VM; static `/learn` landing/login
-shell built (no backend; login preview disabled) and included in the deploy script (re-run to
-publish); remaining i18n system and content schema; open decisions listed below.
-This file owns product scope, learner features, sharing defaults, and the roadmap; technical
-design lives in [ARCHITECTURE.md](ARCHITECTURE.md).
+shell built (no backend; login preview disabled); UI locale catalogs/runtime and learning-content
+schema/taxonomy built; deploy script includes `/learn/` and the i18n assets (re-run outside
+OpenCode to publish); draft copy/contact confirmation and deploy refresh remain; open decisions
+listed below. This file owns product scope, learner features, sharing defaults, and the roadmap;
+technical design lives in [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## Purpose and identity
 
@@ -74,7 +75,7 @@ Sharing is opt-in per link; dashboards stay private. Defaults approved:
 
 | Phase | Scope | Status |
 | --- | --- | --- |
-| 1. Teacher section + static foundations | `/` + `/en/` copy/design for Asal Mahtab, `/learn` landing/login shell, i18n string system, content schema with skill tags and levels, visual direction. Static, no backend. | In progress — FR/EN teacher page and static `/learn` landing/login shell built (draft copy, disabled login preview, warm editorial direction); teacher page deployed as static preview, deploy script includes `/learn/` (re-run outside OpenCode to publish); remaining i18n system, content schema |
+| 1. Teacher section + static foundations | `/` + `/en/` copy/design for Asal Mahtab, `/learn` landing/login shell, i18n string system, content schema with skill tags and levels, visual direction. Static, no backend. | In progress — FR/EN teacher page and static `/learn` landing/login shell built (draft copy, disabled login preview, warm editorial direction); i18n catalogs/runtime (`assets/i18n/`, `assets/js/i18n.js`) and content schema/taxonomy (`content/`, skill tags + CEFR levels) built; teacher page deployed as static preview, deploy script includes `/learn/` and i18n assets (re-run outside OpenCode to publish); remaining draft copy/contact confirmation |
 | 2. Backend + accounts + games | Approved Node/PostgreSQL stack deployed to test VM; auth; curated guest games (no tracking); login-only procedural games with practice events and active-time tracking. | Planned |
 | 3. Dashboard + public sharing | Full login-only dashboard and public share pages/cards shipped together. | Planned |
 | 4. Monetization | Generous free tier, server-side entitlements, payment provider. | Planned — details later |
@@ -83,7 +84,8 @@ Sharing is opt-in per link; dashboards stay private. Defaults approved:
 
 - Login identifier: email + password (recommended) or username + password (more student-friendly)?
   Decide when starting Phase 2.
-- First game/puzzle types and content packs: decide when starting Phase 2.
+- First game/puzzle types and content packs: decide when starting Phase 2 (the schema/taxonomy
+  foundation and initial French skill tags/levels are in place and can be adjusted).
 - Monetization tiers, pricing, and payment provider: decide in Phase 4.
 - Data export/retention policy: finalize in Phase 2.
 - Teacher contact address and final FR/EN copy: owner to confirm before launch; the page currently

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "locale": "fr",
+  "label": "Français",
+  "dir": "ltr",
+  "strings": {
+    "nav.menu": "Menu",
+    "nav.main": "Navigation principale",
+    "nav.language": "Langue",
+    "skip.content": "Aller au contenu",
+    "skills.grammar": "Grammaire",
+    "skills.conjugation": "Conjugaison",
+    "skills.vocabulary": "Vocabulaire",
+    "skills.pronunciation": "Prononciation",
+    "skills.listening": "Compréhension orale",
+    "skills.reading": "Compréhension écrite",
+    "skills.writing": "Expression écrite",
+    "levels.a1": "A1 — Découverte",
+    "levels.a2": "A2 — Élémentaire",
+    "levels.b1": "B1 — Intermédiaire",
+    "levels.b2": "B2 — Avancé",
+    "levels.c1": "C1 — Autonome",
+    "levels.c2": "C2 — Maîtrise"
+  }
+}

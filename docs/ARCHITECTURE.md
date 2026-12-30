@@ -1,10 +1,12 @@
 # ARCHITECTURE.md — AsalSite technical plan
 
-Status: approved plan; backend not yet implemented. The current site is a static HTML/CSS/JS
-bilingual teacher page (`/` FR, `/en/` EN) with draft copy plus a static `/learn` landing/login
-shell (no backend; login preview disabled); the teacher page is deployed as a Phase 1 static
-preview and the deploy script includes `/learn/` (re-run outside OpenCode to publish). Product
-scope and roadmap are in [PRODUCT.md](PRODUCT.md); hosting is in [DEPLOYMENT.md](DEPLOYMENT.md).
+Status: Phase 1 foundations in place; backend not yet implemented. The current site is a static
+HTML/CSS/JS bilingual teacher page (`/` FR, `/en/` EN) with draft copy plus a static `/learn`
+landing/login shell (no backend; login preview disabled), UI locale catalogs with a small runtime,
+and a learning-content taxonomy/schema. The teacher page is deployed as a Phase 1 static preview
+and the deploy script includes `/learn/` plus the i18n assets (re-run outside OpenCode to
+publish). Product scope and roadmap are in [PRODUCT.md](PRODUCT.md); hosting is in
+[DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## Stack and dependency policy
 
@@ -29,13 +31,29 @@ scope and roadmap are in [PRODUCT.md](PRODUCT.md); hosting is in [DEPLOYMENT.md]
 - `/` — static teacher pages for Asal Mahtab (built): French default at `index.html`, English
   alternate at `en/index.html`, sharing `assets/css/styles.css` tokens and `assets/js/script.js`.
 - `/learn` — static French landing/login shell built as `learn/index.html` (disabled login preview,
-  no backend; added to the Phase 1 static preview and published on the next deploy run); the
-  backend app shell (login/signup, game views, dashboard, share creation) is planned for later
-  phases.
-- **i18n:** UI strings live in per-locale files/pages (French first) and HTML gets correct `lang`
-  attributes. **Learning content** is separate from UI strings: content packs are grouped by
-  learning language and tagged with skills and level, so a new learning language is new content,
-  not new code. Default locale and first learning language: French.
+  no backend; included in the Phase 1 static preview deploy script and publishes on the next
+  deploy run); the backend app shell (login/signup, game views, dashboard, share creation) is
+  planned for later phases.
+- **i18n:** UI strings for app/dynamic UI live in `assets/i18n/<locale>.json` (one catalog per
+  locale: `schemaVersion`, `locale`, `label`, `dir`, and a flat `strings` map; keys, `{placeholder}`
+  sets, and plain-text rules match across locales). `assets/js/i18n.js` exposes `AsalI18n`
+  (`load`, `register`, `has`, `t(locale, key, params)`, `apply(root, locale)`); `apply` sets
+  `textContent` for `data-i18n` and only allowlisted attributes via `data-i18n-attr` (allowlist:
+  `aria-label`, `title`, `placeholder`, `alt`; e.g. `aria-label:key; title:key`), never
+  `innerHTML`. French (`fr`) is the default fallback locale. Static pages (teacher pages and the
+  current `/learn` shell) keep their copy in per-locale HTML (locale strategy below); catalogs
+  serve dynamic app views and forms from Phase 2. HTML pages carry correct `lang` attributes.
+- **Learning content:** separate from UI strings. Each learning language has
+  `content/<learningLanguage>/taxonomy.json` (`schemaVersion`, `learningLanguage`, `levelSystem`,
+  `levels`, `skills`) and content packs at `content/<learningLanguage>/packs/<id>.json` tagged
+  with one taxonomy `level` and one or more `skills`; each item has `id`, `type`, `prompt`, and a
+  game-specific `data` object. JSON Schemas live in `content/schema/`; skill and level UI labels
+  live in every UI catalog as `skills.<id>` and `levels.<lowercase level>`. Adding a learning
+  language is a new `content/<lang>/` taxonomy plus packs (and matching `skills.*`/`levels.*`
+  labels in every UI catalog), not new code. Default locale and first
+  learning language: French. The initial French taxonomy (`content/fr/taxonomy.json`, CEFR
+  A1–C2 and starter skill tags) is editable; no content packs exist yet because game/puzzle types
+  are an open Phase 2 decision.
 - **Guest vs. logged in:** curated fixed games are public and leave no application-level
   statistics, events, or analytics (normal server access logs are operational only); procedural/
   personalized games and the dashboard require login.
@@ -92,7 +110,8 @@ scope and roadmap are in [PRODUCT.md](PRODUCT.md); hosting is in [DEPLOYMENT.md]
 
 ## Validation
 
-- Static work: `node --check assets/js/script.js`, `python3 scripts/check-links.py <file.md>`,
-  preview at mobile/desktop, light/dark, keyboard focus.
+- Static work: `node --check assets/js/script.js`, `node --check assets/js/i18n.js`,
+  `node scripts/check-i18n.mjs`, `node scripts/check-content.mjs`,
+  `python3 scripts/check-links.py <file.md>`, preview at mobile/desktop, light/dark, keyboard focus.
 - Phase 2+: add backend tests, SQL migration checks, and rerun the security audit (see
   [AUDIT.md](AUDIT.md)).

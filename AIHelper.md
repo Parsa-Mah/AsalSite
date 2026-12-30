@@ -1,6 +1,6 @@
 # AIHelper.md - AsalSite
 
-Website introducing French teacher Asal Mahtab and a planned `/learn` practice app (curated guest games, login-only procedural games and dashboard, opt-in public sharing, generous free tier). Current state: static bilingual teacher page (`/` FR, `/en/` EN) with draft copy deployed as a static preview on the lab VM; static `/learn` landing/login shell built (no backend; login preview disabled) and included in the deploy script (re-run to publish); backend not started. Usage, layout, and checks live in [README.md](README.md); roadmap in [docs/PRODUCT.md](docs/PRODUCT.md).
+Website introducing French teacher Asal Mahtab and a planned `/learn` practice app (curated guest games, login-only procedural games and dashboard, opt-in public sharing, generous free tier). Current state: static bilingual teacher page (`/` FR, `/en/` EN) with draft copy deployed as a static preview on the lab VM; static `/learn` landing/login shell built (no backend; login preview disabled); Phase 1 i18n catalogs/runtime and learning-content schema/taxonomy built; deploy script includes `/learn/` and the i18n assets (re-run to publish); backend not started. Usage, layout, and checks live in [README.md](README.md); roadmap in [docs/PRODUCT.md](docs/PRODUCT.md).
 
 ## Quick facts
 | Area | Fact |
@@ -18,6 +18,7 @@ Website introducing French teacher Asal Mahtab and a planned `/learn` practice a
 - Static `/learn` shell: `learn/index.html` (FR, shares `assets/`, language switch to `/en/` teacher home; no English learn page yet) — landing (illustrative exercise sheet), guest/account paths with privacy note, disabled login preview (space marked "en préparation", form shows preview notice; no backend, no data collection); links back to teacher pages.
 - `assets/css/styles.css`: warm editorial tokens (single terracotta accent, radii 8/12/16), light/dark via `prefers-color-scheme`, responsive split layout, mobile nav dropdown, focus styles, learn shell styles.
 - `assets/js/script.js` is progressive enhancement: footer year and mobile nav toggle (focus, Escape, outside close, `aria-expanded` sync).
+- Phase 1 data foundations: `assets/i18n/{fr,en}.json` UI catalogs (matching keys/placeholders, plain text) + `assets/js/i18n.js` `AsalI18n` runtime (`load/register/has/t/apply`, default `fr` fallback; static pages stay per-locale HTML); `content/fr/taxonomy.json` (CEFR levels + starter skill tags) with JSON Schemas in `content/schema/` (packs go under `content/<lang>/packs/<id>.json` once game types are decided in Phase 2 — none yet); validators `scripts/check-i18n.mjs` and `scripts/check-content.mjs`.
 - No backend, build tooling, or runtime dependencies yet. Approved phases (details in [docs/PRODUCT.md](docs/PRODUCT.md)): (1) teacher section + static foundations, (2) backend/accounts/games, (3) login-only dashboard + public sharing, (4) monetization. Guest play = curated games only, no stats/tracking; procedural games and dashboard login-only.
 - `scripts/ocasal.sh` cd's to the repo and launches OpenCode (`~/.local/bin/ocasal` is a copy); `scripts/check-links.py` validates relative Markdown links; `bash scripts/deploy-vm.sh` deploys the static pages to the lab VM over SSH/nginx on a free HTTP port (auto direct/WSL-proxy detection; run outside OpenCode — policy blocks SSH).
 
@@ -27,7 +28,7 @@ Website introducing French teacher Asal Mahtab and a planned `/learn` practice a
 | Purpose, preview, checks, tooling | [README.md](README.md) |
 | Agent workflow, trust boundary, constraints | [AGENTS.md](AGENTS.md) |
 | Product scope, learner features, sharing defaults, roadmap, open decisions | [docs/PRODUCT.md](docs/PRODUCT.md) |
-| Technical plan: stack/deps, i18n/content, events/time tracking, dashboard, sharing, backend/auth | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
+| Technical plan: stack/deps, i18n/content, events/time tracking, dashboard, sharing, backend/auth | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (`assets/i18n/`, `content/`, `assets/js/i18n.js`, `scripts/check-*.mjs`) |
 | Test VM layout, Phase 1 static preview deploy script/env vars, ports, Phase 2 checklist, production gaps | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) |
 | Policy mechanics, limits, injection threat model | [docs/AUDIT.md](docs/AUDIT.md) |
 | Read-only subagents | `.opencode/agents/` (`reviewer`, `security-auditor`, `docs-sync-auditor`, `ui-critic`) |
@@ -50,6 +51,7 @@ Website introducing French teacher Asal Mahtab and a planned `/learn` practice a
 - 2026-12-30 - Teacher page: French-first bilingual (`/` FR + `/en/` EN per-locale static pages, header switch, relative hreflang), warm editorial notebook direction with single terracotta accent, draft copy pending review - user-chosen direction; see [docs/PRODUCT.md](docs/PRODUCT.md).
 - 2026-12-31 - Phase 1 static preview deployed to lab VM via `scripts/deploy-vm.sh` (existing `host` SSH login + WSL portproxy fallback; root-owned `/var/www/asal`, managed `asalsite` nginx site on a free HTTP port) - keeps the static pages viewable while backend remains unimplemented; deploy script now also installs `learn/` (re-run to publish); see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 - 2026-12-31 - `/learn` static FR landing/login shell with disabled login preview until Phase 2 auth exists - shows the product direction without fake submissions or pre-backend data collection; deploy script includes `learn/`.
+- 2026-12-31 - Phase 1 data foundations: per-locale UI JSON catalogs + `AsalI18n` runtime (static pages keep per-locale HTML), and `content/<lang>/` taxonomy + pack schema with no content packs until Phase 2 - separates UI locales from learning languages without a build step; see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Metadata
-Updated: 2026-12-31. Scope: static `/learn` landing/login shell, teacher nav links, deploy script includes `learn/`; review pipeline noted; docs synced.
+Updated: 2026-12-31. Scope: Phase 1 i18n catalogs/runtime and content schema/taxonomy; deploy script includes i18n assets; docs synced.

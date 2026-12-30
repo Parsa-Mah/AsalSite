@@ -1,6 +1,6 @@
 # AsalSite
 
-Personal website for Asal Mahtab, a French language teacher, and a planned companion app to help learners practise French. Currently a plain static site (HTML, CSS, vanilla JavaScript): a bilingual French-first teacher page (`/` in French, `/en/` in English) with draft copy, deployed as a static preview on the lab VM, plus a static `/learn` landing/login shell (no backend yet; the login preview is disabled) that is included in the deploy script and publishes on the next deploy run. No build step or dependencies yet. Plans: [docs/PRODUCT.md](docs/PRODUCT.md) (scope, sharing defaults, roadmap), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (stack, i18n, events, dashboard, sharing), [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) (hosting, Phase 1 preview deploy). Features will be added step by step.
+Personal website for Asal Mahtab, a French language teacher, and a planned companion app to help learners practise French. Currently a plain static site (HTML, CSS, vanilla JavaScript): a bilingual French-first teacher page (`/` in French, `/en/` in English) with draft copy, deployed as a static preview on the lab VM, a static `/learn` landing/login shell (no backend yet; the login preview is disabled), UI locale catalogs with a small runtime (`assets/i18n/`, `assets/js/i18n.js`), and a learning-content taxonomy/schema (`content/`). The deploy script includes `/learn/` and the i18n assets and publishes them on the next deploy run. No build step or dependencies yet. Plans: [docs/PRODUCT.md](docs/PRODUCT.md) (scope, sharing defaults, roadmap), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (stack, i18n/content, events, dashboard, sharing), [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) (hosting, Phase 1 preview deploy). Features will be added step by step.
 
 ## Preview locally
 
@@ -25,10 +25,23 @@ AsalSite/
 │   └── index.html           # French practice-space landing/login shell (no backend yet)
 ├── assets/
 │   ├── css/styles.css       # tokens, layout, learn shell, light/dark schemes, responsive nav
-│   └── js/script.js         # mobile nav (focus/Escape/outside close) and footer year
+│   ├── i18n/
+│   │   ├── fr.json          # French UI strings (default locale)
+│   │   └── en.json          # English UI strings (matching keys/placeholders)
+│   └── js/
+│       ├── script.js        # mobile nav (focus/Escape/outside close) and footer year
+│       └── i18n.js          # AsalI18n runtime (load/register/t/has/apply)
+├── content/
+│   ├── schema/
+│   │   ├── taxonomy.schema.json      # levels + skill tags schema
+│   │   └── content-pack.schema.json  # pack/item envelope schema (game payloads later)
+│   └── fr/
+│       └── taxonomy.json    # CEFR levels + starter skill tags for French content
 ├── scripts/
 │   ├── ocasal.sh            # OpenCode launcher (installed as `ocasal`)
 │   ├── deploy-vm.sh         # static VM preview deploy over SSH/nginx (run outside OpenCode)
+│   ├── check-i18n.mjs       # locale catalog parity/runtime checks
+│   ├── check-content.mjs    # taxonomy/pack rule checks + i18n label cross-checks
 │   └── check-links.py       # relative Markdown link checker
 ├── docs/
 │   ├── PRODUCT.md           # product scope, sharing defaults, roadmap
@@ -46,6 +59,9 @@ AsalSite/
 ## Checks
 
 - `node --check assets/js/script.js` — JavaScript syntax
+- `node --check assets/js/i18n.js` — i18n runtime syntax
+- `node scripts/check-i18n.mjs` — UI catalog shape, key/placeholder parity, and runtime smoke test
+- `node scripts/check-content.mjs` — taxonomy/pack validation against the documented schema rules and skill/level label coverage
 - `python3 scripts/check-links.py <file.md>` — verify relative Markdown links (run for each doc)
 - UI finish gate (when changing UI): `node .agents/skills/anti-ui-slop/scripts/count-finish.mjs --radius 8,12,16 <changed files>`
 - Manual preview: `python3 -m http.server 8000 --bind 127.0.0.1`, then check mobile (~390px), desktop, light/dark schemes, and keyboard focus

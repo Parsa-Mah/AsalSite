@@ -2,10 +2,11 @@
 
 Status: Phase 1 static preview is deployed on the lab VM via `scripts/deploy-vm.sh` (`asalsite`
 nginx site on a free HTTP port in `8080`–`8099`, served from `/var/www/asal`); the updated script
-includes the static `/learn` landing/login shell, which publishes on the next deploy run. The
-Phase 2 backend is not started. AsalSite targets the self-hosted lab VM first, with a production
-host later. The lab VM already hosts another project (AriaEnglishClub); AsalSite must stay
-completely separate.
+includes the static `/learn` landing/login shell and the i18n assets (`assets/i18n/fr.json`,
+`assets/i18n/en.json`, `assets/js/i18n.js`), which publish on the next deploy run. The Phase 2
+backend is not started. AsalSite targets the self-hosted lab VM first, with a production host
+later. The lab VM already hosts another project (AriaEnglishClub); AsalSite must stay completely
+separate.
 
 ## Test VM (lab, shared with AriaEnglishClub)
 
@@ -32,8 +33,9 @@ before expanding this layout for Phase 2:
 - OS user: `asal` (separate from `aria`).
 - Static public webroot: `/var/www/asal` (Phase 1 preview script; currently contains only
   `index.html`, `en/`, and `assets/`, plus the hidden `.asal-managed` marker; the updated script
-  adds `learn/` on its next run, after which it contains `index.html`, `en/`, `learn/`, and
-  `assets/`).
+  adds `learn/`, `assets/js/i18n.js`, and `assets/i18n/` on its next run, after which it contains
+  `index.html`, `en/`, `learn/`, and `assets/`). `content/`, `docs/`, `scripts/`, and tooling stay
+  out of the static webroot (learning content is server-side from Phase 2).
 - App directory: `/opt/asal/AsalSite`.
 - Environment file: `/etc/asal/asal.env` (never committed; secret values stay outside git).
 - Data directory: `/var/lib/asal` (including stored public share images, e.g. `/var/lib/asal/shares`).
@@ -51,8 +53,8 @@ before expanding this layout for Phase 2:
   fresh self-signed cert/key for 192.168.119.10 under `/etc/asal/tls/` (do not copy Aria's cert); apply
   with `nginx -t && systemctl reload nginx` (reload briefly touches shared nginx). Serve static
   `/` from a dedicated public webroot containing only `index.html`, `en/`, `learn/`, `assets/`,
-  and future public pages — or configure explicit nginx denies for dotfiles and non-public paths (`docs/`,
-  `scripts/`, `AGENTS.md`, etc.); never expose `.git`, `.opencode`, or `.agents`. Add baseline
+  and future public pages — or configure explicit nginx denies for dotfiles and non-public paths (`content/`,
+  `docs/`, `scripts/`, `AGENTS.md`, etc.); never expose `.git`, `.opencode`, or `.agents`. Add baseline
   security headers on the static and proxied routes: `Content-Security-Policy` (`default-src
   'self'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action
   'none'; frame-ancestors 'none'` — the static pages have no inline scripts or styles),
@@ -72,9 +74,11 @@ bash scripts/deploy-vm.sh
 ```
 
 The script installs the current static files (`index.html`, `en/index.html`, `learn/index.html`,
-`assets/css/styles.css`, `assets/js/script.js`) to `/var/www/asal` on the VM via SSH (marker file
-`.asal-managed`; extend the script when adding pages/assets — removed files are not pruned), and
-writes the separate nginx site `/etc/nginx/sites-available/asalsite` (enabled via
+`assets/css/styles.css`, `assets/js/script.js`, `assets/js/i18n.js`, `assets/i18n/fr.json`,
+`assets/i18n/en.json`) to `/var/www/asal` on the VM via SSH (marker file `.asal-managed`; extend
+the script when adding pages/assets — removed files are not pruned; new locale catalogs must be
+added to the script's required-file and install lists, currently only `fr.json` and `en.json` are
+deployed), and writes the separate nginx site `/etc/nginx/sites-available/asalsite` (enabled via
 `sites-enabled/asalsite`; refuses symlinks/unmanaged webroots/configs, backs up/restores the
 config if `nginx -t` or reload/start fails or is interrupted, and leaves Aria's files and blocks
 untouched). It picks the first free HTTP port in `8080`–`8099` (or reuses the existing `asalsite`
