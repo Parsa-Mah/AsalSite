@@ -1,8 +1,9 @@
 # PRODUCT.md — AsalSite product plan
 
 Status: product plan approved 2026-12-30; Phase 1 in progress — bilingual teacher page built
-with draft copy and deployed as a static preview on the lab VM; `/learn` and backend not started;
-open decisions listed below.
+with draft copy and deployed as a static preview on the lab VM; static `/learn` landing/login
+shell built (no backend; login preview disabled) and included in the deploy script (re-run to
+publish); remaining i18n system and content schema; open decisions listed below.
 This file owns product scope, learner features, sharing defaults, and the roadmap; technical
 design lives in [ARCHITECTURE.md](ARCHITECTURE.md).
 
@@ -73,7 +74,7 @@ Sharing is opt-in per link; dashboards stay private. Defaults approved:
 
 | Phase | Scope | Status |
 | --- | --- | --- |
-| 1. Teacher section + static foundations | `/` + `/en/` copy/design for Asal Mahtab, `/learn` landing/login shell, i18n string system, content schema with skill tags and levels, visual direction. Static, no backend. | In progress — FR/EN teacher page built with draft copy and deployed as a static preview (warm editorial direction); remaining `/learn` shell, i18n system, content schema |
+| 1. Teacher section + static foundations | `/` + `/en/` copy/design for Asal Mahtab, `/learn` landing/login shell, i18n string system, content schema with skill tags and levels, visual direction. Static, no backend. | In progress — FR/EN teacher page and static `/learn` landing/login shell built (draft copy, disabled login preview, warm editorial direction); teacher page deployed as static preview, deploy script includes `/learn/` (re-run outside OpenCode to publish); remaining i18n system, content schema |
 | 2. Backend + accounts + games | Approved Node/PostgreSQL stack deployed to test VM; auth; curated guest games (no tracking); login-only procedural games with practice events and active-time tracking. | Planned |
 | 3. Dashboard + public sharing | Full login-only dashboard and public share pages/cards shipped together. | Planned |
 | 4. Monetization | Generous free tier, server-side entitlements, payment provider. | Planned — details later |

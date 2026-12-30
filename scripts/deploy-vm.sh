@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Deploy the current static AsalSite teacher pages to the lab VM over SSH + nginx.
+# Deploy the current static AsalSite pages to the lab VM over SSH + nginx.
 # Run OUTSIDE OpenCode: the OpenCode policy denies ssh/scp/network shell commands.
 #
 # Usage: bash scripts/deploy-vm.sh
@@ -52,14 +52,14 @@ fi
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$REPO_ROOT"
 
-for required_dir in en assets assets/css assets/js; do
+for required_dir in en learn assets assets/css assets/js; do
   if [ ! -d "$required_dir" ] || [ -L "$required_dir" ]; then
     echo "Missing or unsafe required directory (symlinks refused): $required_dir" >&2
     exit 1
   fi
 done
 
-for required_file in index.html en/index.html assets/css/styles.css assets/js/script.js; do
+for required_file in index.html en/index.html learn/index.html assets/css/styles.css assets/js/script.js; do
   if [ ! -f "$required_file" ] || [ -L "$required_file" ]; then
     echo "Missing or unsafe required file (symlinks refused): $required_file" >&2
     exit 1
@@ -188,13 +188,13 @@ if [ -L "$STAGING" ] || [ ! -d "$STAGING" ]; then
   echo "Staging directory is missing or unsafe" >&2
   exit 1
 fi
-for staging_dir in en assets assets/css assets/js; do
+for staging_dir in en learn assets assets/css assets/js; do
   if [ ! -d "$STAGING/$staging_dir" ] || [ -L "$STAGING/$staging_dir" ]; then
     echo "Staging directory is missing or unsafe: $staging_dir" >&2
     exit 1
   fi
 done
-for staging_file in index.html en/index.html assets/css/styles.css assets/js/script.js; do
+for staging_file in index.html en/index.html learn/index.html assets/css/styles.css assets/js/script.js; do
   if [ ! -f "$STAGING/$staging_file" ] || [ -L "$STAGING/$staging_file" ]; then
     echo "Staging file is missing or unsafe: $staging_file" >&2
     exit 1
@@ -293,11 +293,19 @@ if [ -d "$WEBROOT" ] && [ ! -f "$WEBROOT_MARKER" ] && [ -n "$(ls -A "$WEBROOT")"
   exit 1
 fi
 
-install -d -m 0755 "$WEBROOT" "$WEBROOT/en" "$WEBROOT/assets/css" "$WEBROOT/assets/js"
+for webroot_entry in "$WEBROOT/en" "$WEBROOT/learn" "$WEBROOT/assets" "$WEBROOT/assets/css" "$WEBROOT/assets/js"; do
+  if [ -L "$webroot_entry" ] || { [ -e "$webroot_entry" ] && [ ! -d "$webroot_entry" ]; }; then
+    echo "Refusing unsafe webroot entry: $webroot_entry" >&2
+    exit 1
+  fi
+done
+
+install -d -m 0755 "$WEBROOT" "$WEBROOT/en" "$WEBROOT/learn" "$WEBROOT/assets/css" "$WEBROOT/assets/js"
 printf '%s\n' "$MANAGED_MARKER" > "$WEBROOT_MARKER"
 chmod 0644 "$WEBROOT_MARKER"
 install -m 0644 "$STAGING/index.html" "$WEBROOT/index.html"
 install -m 0644 "$STAGING/en/index.html" "$WEBROOT/en/index.html"
+install -m 0644 "$STAGING/learn/index.html" "$WEBROOT/learn/index.html"
 install -m 0644 "$STAGING/assets/css/styles.css" "$WEBROOT/assets/css/styles.css"
 install -m 0644 "$STAGING/assets/js/script.js" "$WEBROOT/assets/js/script.js"
 
@@ -413,7 +421,7 @@ if ! [[ "$REMOTE_TMP" =~ ^/tmp/asal-deploy\.[A-Za-z0-9]+$ ]]; then
   exit 1
 fi
 
-tar -czf - -C "$REPO_ROOT" index.html en assets -C "$LOCAL_TMP" install-remote.sh \
+tar -czf - -C "$REPO_ROOT" index.html en learn assets -C "$LOCAL_TMP" install-remote.sh \
   | ssh "${SSH_OPTS[@]}" "$TARGET" "tar -xzf - -C '$REMOTE_TMP'"
 
 ssh "${SSH_OPTS[@]}" -t "$TARGET" \
@@ -425,5 +433,6 @@ echo
 echo "AsalSite static preview is live:"
 echo "  http://$PUBLIC_HOST:$DEPLOYED_PORT/"
 echo "  http://$PUBLIC_HOST:$DEPLOYED_PORT/en/"
+echo "  http://$PUBLIC_HOST:$DEPLOYED_PORT/learn/"
 echo
 echo "Re-run this script after local edits to update the preview; the existing port is reused."

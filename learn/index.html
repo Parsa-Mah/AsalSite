@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f8f2e8" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#191714" media="(prefers-color-scheme: dark)" />
+  <meta name="description" content="L’espace d’entraînement de français d’Asal Mahtab : des jeux et des exercices courts pour pratiquer entre les cours, en invité ou avec un compte." />
+  <title>S’entraîner — Asal Mahtab</title>
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+
+  <header class="site-header">
+    <a class="brand" href="../index.html" translate="no">Asal Mahtab</a>
+
+    <nav id="site-nav" class="site-nav" aria-label="Navigation principale">
+      <a href="#entrainement">L’entraînement</a>
+      <a href="../index.html#cours">Les cours</a>
+      <a href="#connexion">Connexion</a>
+    </nav>
+
+    <div class="header-tools">
+      <nav class="lang-switch" aria-label="Langue">
+        <span class="lang-current" lang="fr" aria-current="true">FR</span>
+        <span class="lang-sep" aria-hidden="true">/</span>
+        <a href="../en/index.html" lang="en" hreflang="en">EN</a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        Menu
+      </button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">L’espace d’entraînement</p>
+        <h1 id="hero-title">Pratiquer le français, un peu chaque jour.</h1>
+        <p class="lede">
+          Entre deux cours, la langue s’installe par la pratique. Cet espace réunira des
+          jeux et des exercices courts pour travailler le français à votre rythme, en
+          invité ou avec un compte.
+        </p>
+        <p class="learn-status">
+          L’espace est en préparation&nbsp;: les jeux et les comptes ouvriront dans les
+          prochaines étapes.
+        </p>
+        <div class="actions">
+          <a class="button" href="#entrainement">Découvrir l’espace</a>
+          <a class="button button-ghost" href="#connexion">Aperçu de la connexion</a>
+        </div>
+      </div>
+
+      <aside class="practice-sheet" aria-labelledby="sheet-title">
+        <div class="sheet-meta">
+          <span class="sheet-kicker">Aperçu</span>
+          <span class="sheet-num" aria-hidden="true">N° 01</span>
+        </div>
+        <h2 id="sheet-title" class="sheet-title">Une phrase à compléter</h2>
+        <p class="sheet-prompt">
+          «&nbsp;Hier, je <span class="sheet-blank">…</span> au marché avec ma
+          sœur.&nbsp;»
+        </p>
+        <p class="sheet-hint">Verbe <em>aller</em>, au passé composé.</p>
+        <p class="sheet-foot">
+          Exemple d’exercice&nbsp;: les jeux ne sont pas encore jouables.
+        </p>
+      </aside>
+    </section>
+
+    <section id="entrainement" class="section" aria-labelledby="entrainement-title">
+      <div class="section-aside">
+        <h2 id="entrainement-title">En invité ou avec un compte</h2>
+      </div>
+      <div class="section-main">
+        <p class="section-lede">
+          Deux façons de profiter de l’espace, selon que vous voulez simplement essayer
+          ou suivre votre progression dans la durée.
+        </p>
+        <ul class="path-list">
+          <li class="path">
+            <div>
+              <p class="path-kind">Sans compte</p>
+              <h3>En invité</h3>
+            </div>
+            <p>
+              Jeux et énigmes sélectionnés, accessibles librement. Aucune statistique
+              n’est enregistrée&nbsp;: on joue, on recommence, et rien ne vous suit.
+            </p>
+          </li>
+          <li class="path">
+            <div>
+              <p class="path-kind">Compte personnel</p>
+              <h3>Avec un compte</h3>
+            </div>
+            <p>
+              Exercices personnalisés selon votre niveau, suivi du temps travaillé et
+              tableau de bord privé pour repérer vos points forts et vos progrès.
+            </p>
+          </li>
+        </ul>
+        <p class="section-note">
+          Le partage reste toujours un choix&nbsp;: rien n’est publié par défaut, et un
+          lien public utilise un pseudo, jamais votre nom réel ni votre adresse e-mail.
+        </p>
+      </div>
+    </section>
+
+    <section id="connexion" class="section" aria-labelledby="connexion-title">
+      <div class="section-aside">
+        <h2 id="connexion-title">Connexion</h2>
+      </div>
+      <div class="section-main">
+        <p class="section-lede">
+          Les comptes et les inscriptions ouvriront avec l’espace d’entraînement. En
+          attendant, voici à quoi ressemblera le formulaire de connexion.
+        </p>
+        <form class="auth-form" method="post" aria-labelledby="connexion-title">
+          <p id="auth-status" class="form-status">
+            Aperçu&nbsp;: la connexion n’est pas encore active.
+          </p>
+          <fieldset class="auth-fields" disabled aria-describedby="auth-status">
+            <legend>Votre compte</legend>
+            <div class="field">
+              <label for="login-identifier">Identifiant</label>
+              <input
+                id="login-identifier"
+                name="identifier"
+                type="text"
+                autocomplete="username"
+                autocapitalize="none"
+                spellcheck="false"
+              />
+            </div>
+            <div class="field">
+              <label for="login-password">Mot de passe</label>
+              <input
+                id="login-password"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+              />
+            </div>
+            <button class="button auth-submit" type="submit">Se connecter</button>
+          </fieldset>
+        </form>
+        <p class="section-note">
+          Un compte permettra de retrouver votre progression et votre tableau de bord
+          privé. En attendant, vous pouvez
+          <a href="../index.html#cours">découvrir les cours</a> ou
+          <a href="../index.html#contact">prendre contact</a>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      © <span id="year">2026</span> Asal Mahtab ·
+      <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license">Site sous licence CC&nbsp;BY&#8209;NC&nbsp;4.0</a>
+    </p>
+  </footer>
+
+  <script src="../assets/js/script.js"></script>
+</body>
+</html>

@@ -1,7 +1,9 @@
 # ARCHITECTURE.md — AsalSite technical plan
 
 Status: approved plan; backend not yet implemented. The current site is a static HTML/CSS/JS
-bilingual teacher page (`/` FR, `/en/` EN) with draft copy; `/learn` is not started. Product
+bilingual teacher page (`/` FR, `/en/` EN) with draft copy plus a static `/learn` landing/login
+shell (no backend; login preview disabled); the teacher page is deployed as a Phase 1 static
+preview and the deploy script includes `/learn/` (re-run outside OpenCode to publish). Product
 scope and roadmap are in [PRODUCT.md](PRODUCT.md); hosting is in [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## Stack and dependency policy
@@ -26,7 +28,10 @@ scope and roadmap are in [PRODUCT.md](PRODUCT.md); hosting is in [DEPLOYMENT.md]
 
 - `/` — static teacher pages for Asal Mahtab (built): French default at `index.html`, English
   alternate at `en/index.html`, sharing `assets/css/styles.css` tokens and `assets/js/script.js`.
-- `/learn` — app shell (planned): login/signup, game views, dashboard, share creation.
+- `/learn` — static French landing/login shell built as `learn/index.html` (disabled login preview,
+  no backend; added to the Phase 1 static preview and published on the next deploy run); the
+  backend app shell (login/signup, game views, dashboard, share creation) is planned for later
+  phases.
 - **i18n:** UI strings live in per-locale files/pages (French first) and HTML gets correct `lang`
   attributes. **Learning content** is separate from UI strings: content packs are grouped by
   learning language and tagged with skills and level, so a new learning language is new content,
@@ -38,7 +43,7 @@ scope and roadmap are in [PRODUCT.md](PRODUCT.md); hosting is in [DEPLOYMENT.md]
   `lang="fr"`) and `/en/` (`en/index.html`, `lang="en"`), a header language switch, relative
   `hreflang` alternates, and shared relative assets; future locales follow the same pattern, with
   no runtime framework. Static links stay relative so pages work from disk — `/learn` ships as
-  `learn/index.html` with relative assets; `/s/` and APIs are server-only.
+  `learn/index.html` (FR only for now) with relative assets; `/s/` and APIs are server-only.
 
 ## Practice events and time tracking
 

@@ -1,9 +1,11 @@
 # DEPLOYMENT.md — AsalSite hosting plan
 
 Status: Phase 1 static preview is deployed on the lab VM via `scripts/deploy-vm.sh` (`asalsite`
-nginx site on a free HTTP port in `8080`–`8099`, served from `/var/www/asal`); the Phase 2 backend
-is not started. AsalSite targets the self-hosted lab VM first, with a production host later. The
-lab VM already hosts another project (AriaEnglishClub); AsalSite must stay completely separate.
+nginx site on a free HTTP port in `8080`–`8099`, served from `/var/www/asal`); the updated script
+includes the static `/learn` landing/login shell, which publishes on the next deploy run. The
+Phase 2 backend is not started. AsalSite targets the self-hosted lab VM first, with a production
+host later. The lab VM already hosts another project (AriaEnglishClub); AsalSite must stay
+completely separate.
 
 ## Test VM (lab, shared with AriaEnglishClub)
 
@@ -28,8 +30,10 @@ The Phase 1 static preview is live; verify availability and adjust only with the
 before expanding this layout for Phase 2:
 
 - OS user: `asal` (separate from `aria`).
-- Static public webroot: `/var/www/asal` (Phase 1 preview script; contains only `index.html`,
-  `en/`, and `assets/`, plus the hidden `.asal-managed` marker).
+- Static public webroot: `/var/www/asal` (Phase 1 preview script; currently contains only
+  `index.html`, `en/`, and `assets/`, plus the hidden `.asal-managed` marker; the updated script
+  adds `learn/` on its next run, after which it contains `index.html`, `en/`, `learn/`, and
+  `assets/`).
 - App directory: `/opt/asal/AsalSite`.
 - Environment file: `/etc/asal/asal.env` (never committed; secret values stay outside git).
 - Data directory: `/var/lib/asal` (including stored public share images, e.g. `/var/lib/asal/shares`).
@@ -41,12 +45,13 @@ before expanding this layout for Phase 2:
   `127.0.0.1:3100`; nginx on `8443` HTTPS (self-signed cert for 192.168.119.10) and `8080` HTTP
   redirect to HTTPS. Check free ports first; do not use Aria's 80/443.
 - nginx: separate server block (`/etc/nginx/sites-available/asalsite` for the Phase 1 preview,
-  enabled separately; `ASAL_SITE_NAME` overrides) that does not alter Aria's blocks; `/learn`,
-  `/api`, and `/s/` (public share pages and share images) proxied to Node. Generate a fresh
-  self-signed cert/key for 192.168.119.10 under `/etc/asal/tls/` (do not copy Aria's cert); apply
+  enabled separately; `ASAL_SITE_NAME` overrides) that does not alter Aria's blocks; `/api` and
+  `/s/` (public share pages and share images) proxied to Node; static `/learn/` served from the
+  webroot as `learn/index.html` (revisit if the app shell later moves server-side). Generate a
+  fresh self-signed cert/key for 192.168.119.10 under `/etc/asal/tls/` (do not copy Aria's cert); apply
   with `nginx -t && systemctl reload nginx` (reload briefly touches shared nginx). Serve static
-  `/` from a dedicated public webroot containing only `index.html`, `en/`, `assets/`, and future
-  public pages — or configure explicit nginx denies for dotfiles and non-public paths (`docs/`,
+  `/` from a dedicated public webroot containing only `index.html`, `en/`, `learn/`, `assets/`,
+  and future public pages — or configure explicit nginx denies for dotfiles and non-public paths (`docs/`,
   `scripts/`, `AGENTS.md`, etc.); never expose `.git`, `.opencode`, or `.agents`. Add baseline
   security headers on the static and proxied routes: `Content-Security-Policy` (`default-src
   'self'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action
@@ -66,7 +71,7 @@ a normal terminal **outside OpenCode** (the OpenCode policy denies `ssh`), run f
 bash scripts/deploy-vm.sh
 ```
 
-The script installs the current static files (`index.html`, `en/index.html`,
+The script installs the current static files (`index.html`, `en/index.html`, `learn/index.html`,
 `assets/css/styles.css`, `assets/js/script.js`) to `/var/www/asal` on the VM via SSH (marker file
 `.asal-managed`; extend the script when adding pages/assets — removed files are not pruned), and
 writes the separate nginx site `/etc/nginx/sites-available/asalsite` (enabled via
@@ -75,8 +80,8 @@ config if `nginx -t` or reload/start fails or is interrupted, and leaves Aria's 
 untouched). It picks the first free HTTP port in `8080`–`8099` (or reuses the existing `asalsite`
 port), adds baseline security headers, `Cache-Control: no-cache`, `disable_symlinks on`, and
 dotfile denies, runs `nginx -t`, reloads nginx (or starts it if inactive), and prints the preview
-URL. It requires local `ssh`/`tar` and an SSH user that exists on the VM with `sudo` plus
-`nginx`/`ss`/`sed`/`awk`/`grep`/`install`/`mktemp`.
+URLs (`/`, `/en/`, `/learn/`). It requires local `ssh`/`tar`/`timeout` and an SSH user that
+exists on the VM with `sudo` plus `nginx`/`ss`/`sed`/`awk`/`grep`/`install`/`mktemp`.
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
@@ -107,11 +112,12 @@ the managed `asalsite` config.
    `npm ci --omit=dev` (ask the user before install actions), and runs SQL migrations.
 3. Write `/etc/asal/asal.env` with DB URL/session secrets (not in git), enable the `systemd` unit.
 4. Replace/update the existing Phase 1 `asalsite` nginx block (or add it if absent) on the chosen
-   Phase 2 ports, routes for `/learn`, `/api`, `/s/`, fresh self-signed cert under
-   `/etc/asal/tls/`, baseline security headers, and dotfile/non-public denies; if the Phase 1
+   Phase 2 ports, routes for static `/learn/` and proxied `/api` and `/s/`, fresh self-signed cert
+   under `/etc/asal/tls/`, baseline security headers, and dotfile/non-public denies; update CSP
+   (`form-action`/`connect-src`) when the login form and API calls become active; if the Phase 1
    preview occupies `8080`, move it via `ASAL_HTTP_PORT` or retire it before adding the
    `8080`→`8443` redirect; run `nginx -t && systemctl reload nginx`.
-5. Verify `/`, `/en/`, `/learn`, `/api` readiness, and `/s/<test-token>` over the VM port; never
+5. Verify `/`, `/en/`, `/learn/`, `/api` readiness, and `/s/<test-token>` over the VM port; never
    expose the repo root dotfiles. Rich external previews require production HTTPS — on the lab VM
    verify OG/Twitter meta tags and local share fallbacks only.
 

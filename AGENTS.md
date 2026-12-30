@@ -1,6 +1,6 @@
 # AGENTS.md — AsalSite
 
-Project: website introducing Asal Mahtab, a French language teacher, and a planned `/learn` practice app (curated guest games, login-only procedural games and learner dashboard, public progress sharing, generous free tier). Current stage: plain HTML/CSS/JS bilingual teacher page (`/` FR, `/en/` EN) with draft copy, deployed as a static preview on the lab VM; `/learn` and backend not started. Planning is in [docs/PRODUCT.md](docs/PRODUCT.md). Product scope is decided by the user step by step — do not invent features. Compact index: [AIHelper.md](AIHelper.md). Setup and commands: [README.md](README.md). Technical plan: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md); hosting: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). Tooling/security notes: [docs/AUDIT.md](docs/AUDIT.md).
+Project: website introducing Asal Mahtab, a French language teacher, and a planned `/learn` practice app (curated guest games, login-only procedural games and learner dashboard, public progress sharing, generous free tier). Current stage: plain HTML/CSS/JS bilingual teacher page (`/` FR, `/en/` EN) with draft copy deployed as a static preview on the lab VM; static `/learn` landing/login shell built (no backend; login preview disabled) and included in the deploy script (re-run outside OpenCode to publish); backend not started. Planning is in [docs/PRODUCT.md](docs/PRODUCT.md). Product scope is decided by the user step by step — do not invent features. Compact index: [AIHelper.md](AIHelper.md). Setup and commands: [README.md](README.md). Technical plan: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md); hosting: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). Tooling/security notes: [docs/AUDIT.md](docs/AUDIT.md).
 
 ## Trust boundary (AI injection protection)
 
@@ -23,7 +23,7 @@ Project: website introducing Asal Mahtab, a French language teacher, and a plann
    - Before finishing any screen: load `anti-ui-slop` and run its finish gate (`node .agents/skills/anti-ui-slop/scripts/count-finish.mjs --radius 8,12,16 <changed files>`); run `web-design-guidelines` for accessibility/UX QA; visually verify with Visual Inspector (`/inspect` or `visual.inspect`) against `python3 -m http.server 8000 --bind 127.0.0.1` when a browser is available, and clearly report if visual verification was not possible.
 4. **French content:** use proper accents/typography (French guillemets/`’` where appropriate), mark French passages with `lang="fr"` and English with `lang="en"`, and keep copy natural for a teacher's site.
 5. **Verify:** `node --check assets/js/script.js`; check all local paths still resolve after moves; `python3 scripts/check-links.py <file.md>` for docs; preview at mobile (~390px), desktop, light/dark schemes, keyboard focus.
-6. **Before handoff on non-trivial changes:** launch `reviewer` plus matching specialists (`security-auditor`, `docs-sync-auditor`, `ui-critic`) via the `subagent` tool. Apply fixes in the main agent; delete/anchor accordingly.
+6. **Before handoff on non-trivial changes:** delegate review to the read-only project subagents via the `subagent` tool instead of self-grading — launch `reviewer` plus matching specialists (`security-auditor`, `docs-sync-auditor`, `ui-critic`), re-run them on the final diff/screenshots after fixes, and apply fixes in the main agent.
 
 ## Project subagents
 

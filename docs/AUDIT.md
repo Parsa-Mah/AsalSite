@@ -2,8 +2,9 @@
 
 This file records development-time OpenCode tooling and AI-injection hardening, separate from the
 site's own (currently minimal) security surface. The site is a static HTML/CSS/JS bilingual
-teacher page (no backend yet), so the main risks today are repo/tooling trust and future app
-features (forms, backend, AI).
+teacher page with a static `/learn` landing/login shell (no backend yet; the login preview is
+disabled), so the main risks today are repo/tooling trust and future app features (active forms,
+backend, AI).
 
 ## Trust boundary and injection threat model
 
@@ -151,8 +152,9 @@ Layered options evaluated earlier for the reference project (2026-12-18), still 
 
 ## Open items
 
-- No app-level backend/auth/AI features yet; revisit this audit when forms, accounts, stored
-  student data, or AI-tutoring features are added.
+- No app-level backend/auth/AI features yet; revisit this audit when active forms, accounts,
+  stored student data, or AI-tutoring features are added (the current `/learn` login preview is
+  disabled and submits nothing).
 - Consider OS-level sandboxing (bubblewrap/container) and/or replacing the shell denylist with a
   default-deny allowlist before giving OpenCode broader tooling or network access.
 - Upstream news: `grep` tool bypassing path policies is an OpenCode gap worth reporting.

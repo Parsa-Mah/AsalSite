@@ -1,16 +1,16 @@
 # AsalSite
 
-Personal website for Asal Mahtab, a French language teacher, and a planned companion app to help learners practise French. Currently a plain static site (HTML, CSS, vanilla JavaScript): a bilingual French-first teacher page (`/` in French, `/en/` in English) with draft copy, deployed as a static preview on the lab VM; `/learn` and the backend are not started. No build step or dependencies yet. Plans: [docs/PRODUCT.md](docs/PRODUCT.md) (scope, sharing defaults, roadmap), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (stack, i18n, events, dashboard, sharing), [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) (hosting, Phase 1 preview deploy). Features will be added step by step.
+Personal website for Asal Mahtab, a French language teacher, and a planned companion app to help learners practise French. Currently a plain static site (HTML, CSS, vanilla JavaScript): a bilingual French-first teacher page (`/` in French, `/en/` in English) with draft copy, deployed as a static preview on the lab VM, plus a static `/learn` landing/login shell (no backend yet; the login preview is disabled) that is included in the deploy script and publishes on the next deploy run. No build step or dependencies yet. Plans: [docs/PRODUCT.md](docs/PRODUCT.md) (scope, sharing defaults, roadmap), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (stack, i18n, events, dashboard, sharing), [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) (hosting, Phase 1 preview deploy). Features will be added step by step.
 
 ## Preview locally
 
-Open `index.html` in a browser, or serve the folder from the repository root:
+Open `index.html` (or `learn/index.html`) in a browser, or serve the folder from the repository root:
 
 ```bash
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Then visit <http://localhost:8000> for French or <http://localhost:8000/en/> for English. Asset paths are relative (`assets/...` from `/`, `../assets/...` from `/en/`), so keep previewing from the repository root. Keep `--bind 127.0.0.1` (or open `index.html` directly): binding to all interfaces while serving the repo root would expose dotfiles such as `.opencode/`, `.agents/`, and `.git/` to the local network.
+Then visit <http://localhost:8000> for French, <http://localhost:8000/en/> for English, or <http://localhost:8000/learn/> for the static practice-space shell. Asset paths are relative (`assets/...` from `/`, `../assets/...` from `/en/` and `/learn/`), so keep previewing from the repository root. Keep `--bind 127.0.0.1` (or open `index.html` directly): binding to all interfaces while serving the repo root would expose dotfiles such as `.opencode/`, `.agents/`, and `.git/` to the local network.
 
 The lab VM preview is deployed; update it with `bash scripts/deploy-vm.sh` from an interactive terminal outside OpenCode (the policy blocks SSH inside OpenCode); see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
@@ -21,8 +21,10 @@ AsalSite/
 ├── index.html               # French teacher page entry
 ├── en/
 │   └── index.html           # English teacher page
+├── learn/
+│   └── index.html           # French practice-space landing/login shell (no backend yet)
 ├── assets/
-│   ├── css/styles.css       # tokens, layout, light/dark schemes, responsive nav
+│   ├── css/styles.css       # tokens, layout, learn shell, light/dark schemes, responsive nav
 │   └── js/script.js         # mobile nav (focus/Escape/outside close) and footer year
 ├── scripts/
 │   ├── ocasal.sh            # OpenCode launcher (installed as `ocasal`)
