@@ -1,0 +1,38 @@
+# Dependencies / build output (if added later)
+node_modules/
+dist/
+build/
+
+# Environment (templates may be committed; real values never)
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+!.env.dist
+
+# Secret / key material
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.tfstate
+*.tfstate.*
+id_rsa*
+id_ed25519*
+id_ecdsa*
+*.log
+
+# AI tooling runtime state only (policy, agents, skills are tracked)
+.opencode/index/
+
+# Local operator notes (never commit)
+local-notes/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/settings.json
+.idea/

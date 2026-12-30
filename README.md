@@ -1,0 +1,77 @@
+# AsalSite
+
+Personal website for Asal, a French language teacher — and, over time, a companion app to help you learn French. Currently a plain static scaffold (HTML, CSS, vanilla JavaScript) with placeholder content: no build step, dependencies, or backend yet. Features will be added step by step.
+
+## Preview locally
+
+Open `index.html` in a browser, or serve the folder from the repository root:
+
+```bash
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Then visit <http://localhost:8000>. Asset paths (`assets/...`) resolve from the repository root, so keep previewing from there. Keep `--bind 127.0.0.1` (or open `index.html` directly): binding to all interfaces while serving the repo root would expose dotfiles such as `.opencode/`, `.agents/`, and `.git/` to the local network.
+
+## Project layout
+
+```text
+AsalSite/
+├── index.html               # page entry
+├── assets/
+│   ├── css/styles.css       # styling, tokens, responsive layout, dark mode
+│   └── js/script.js         # mobile nav and footer year
+├── scripts/
+│   ├── ocasal.sh            # OpenCode launcher (installed as `ocasal`)
+│   └── check-links.py       # relative Markdown link checker
+├── docs/
+│   └── AUDIT.md             # OpenCode tooling and agent-security notes
+├── .agents/skills/          # project-scoped UI/motion skills (pinned)
+├── .opencode/agents/        # read-only project subagents
+├── .opencode/opencode.jsonc # hardened local policy (tracked; edit outside OpenCode)
+├── AGENTS.md                # agent workflow, trust boundary, constraints
+├── AIHelper.md              # compact orientation index for AI agents
+└── skills-lock.json         # skill sources and hashes
+```
+
+## Checks
+
+- `node --check assets/js/script.js` — JavaScript syntax
+- `python3 scripts/check-links.py <file.md>` — verify relative Markdown links (run for each doc)
+- UI finish gate (when changing UI): `node .agents/skills/anti-ui-slop/scripts/count-finish.mjs --radius 8,12,16 <changed files>`
+- Manual preview: `python3 -m http.server 8000 --bind 127.0.0.1`, then check mobile (~390px), desktop, light/dark schemes, and keyboard focus
+
+## OpenCode launcher
+
+`ocasal` cd's into this folder and starts OpenCode:
+
+```bash
+ocasal
+```
+
+The installed command lives at `~/.local/bin/ocasal` and is a copy of `scripts/ocasal.sh`.
+
+## Developer tooling (OpenCode)
+
+- **Project-scoped skills (`.agents/skills/`):** 18 non-React skills pinned in `skills-lock.json` and allowlisted in the local policy. Follow [AGENTS.md](AGENTS.md) for the required UI workflow; load only the relevant skills:
+  - **UIZZE (`uizze/uizze`, 5):** `ui-design`, `anti-ui-slop`, `ui-radar`, `image-to-ui`, `uizze-ui` — visual direction + finish gate.
+  - **Emil Kowalski (`emilkowalski/skills`, 7):** `animate`, `choreograph`, `emil-design-eng`, `animation-performance`, `find-animation-opportunities`, `improve-animations`, `review-animations` (explicit review only).
+  - **GSAP guidance (`greensock/gsap-skills`, 5):** `gsap-core`, `gsap-performance`, `gsap-plugins`, `gsap-scrolltrigger`, `gsap-timeline` — guidance only; do not add the `gsap` dependency without a concrete need and user approval.
+  - **Vercel (`vercel-labs/agent-skills`, 1):** `web-design-guidelines` — code-level accessibility/UX QA alongside visual checks.
+  - React-only skills from the reference project (`gsap-react`, `vercel-react-best-practices`, `vercel-composition-patterns`, `vercel-react-view-transitions`) were intentionally not copied.
+- **Project subagents (`.opencode/agents/`):** read-only `reviewer`, `security-auditor`, `docs-sync-auditor`, `ui-critic`. Invocation triggers are in [AGENTS.md](AGENTS.md).
+- **Hardened local policy (`.opencode/opencode.jsonc`, tracked):** allowlists the local `searxng` MCP, built-in/installed plugins, reviewed skills, built-in `explore`/`general` subagents, and the four project subagents; denies `webfetch`/`websearch`, external directories except `/tmp/opencode/*`, sensitive credential paths, destructive/exfiltration shell commands, inline interpreter/eval tricks, and locks edit tools out of `.opencode/`, `.agents/`, `.git/`, `.github/`, and OpenCode config files. Edit it only outside OpenCode; it is defense-in-depth, not an OS sandbox (the shell tool can bypass patterns) — see [docs/AUDIT.md](docs/AUDIT.md).
+- **Machine-level plugins (global user config, not repo requirements):** codebase-index, Visual Inspector (`/inspect`), and Design System (`/design-system*`); MCP `searxng`; Google Chrome at `/usr/bin/google-chrome` for visual verification.
+- Only `.opencode/index/` (runtime index cache) is gitignored; the policy, agents, skills, and `skills-lock.json` are tracked.
+
+## Documentation
+
+| Document | Purpose |
+| --- | --- |
+| [README.md](README.md) | Overview, layout, preview/checks, tooling |
+| [AGENTS.md](AGENTS.md) | Agent workflow, trust boundary, constraints, subagents |
+| [AIHelper.md](AIHelper.md) | Compact orientation index for AI agents |
+| [docs/AUDIT.md](docs/AUDIT.md) | OpenCode tooling/agent-security notes, policy limits, injection threat model |
+
+## Privacy
+
+This site introduces a teacher and will host learning features, so avoid third-party trackers, analytics, ad/embed scripts, or collecting personal data from visitors or students without the owner's explicit approval. Keep any future secrets server-side and treat user/lesson content as untrusted input.
