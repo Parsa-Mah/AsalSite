@@ -9,6 +9,7 @@ Static website introducing French language teacher Asal and, over time, a compan
 | Git | Branch `main`; SHA-256 object format; `origin` → `git@github.com:Parsa-Mah/AsalSite.git` |
 | Tooling | OpenCode: 18 pinned skills (`.agents/skills/`, `skills-lock.json`), 4 read-only subagents (`.opencode/agents/`), hardened policy (`.opencode/opencode.jsonc`, tracked) |
 | Preview | `python3 -m http.server 8000 --bind 127.0.0.1` from repo root, or open `index.html` |
+| License | CC BY-NC 4.0 (non-commercial use only; attribution required) — see `LICENSE` |
 
 ## Architecture
 - Single static landing page (`index.html`) with sections About/Work/Contact (placeholder copy) and header nav.

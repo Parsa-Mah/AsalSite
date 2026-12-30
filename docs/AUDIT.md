@@ -135,9 +135,16 @@ Layered options evaluated earlier for the reference project (2026-12-18), still 
   despite `grep:*.env*` deny.
 - Verified plugin allowlist restore: `codebase-index`, `opencode.visual-inspector`, and
   `opencode-design-system` all active after the corrected plugin entries were applied.
-- Two user-authorized one-time protected-file updates were applied via staged files in
-  `/tmp/opencode/` during initial setup because the self-lock blocked edit tools; the current
-  files are the final versions and are locked again.
+- Git policy refresh (explicit user request): `git fetch`/`git pull`/`git push` deny entries were
+  removed while destructive git and `clone`/`remote`/`submodule`/`config`/`-C`/`-c` stay denied.
+  Verified `git push --dry-run origin main` succeeds ("Everything up-to-date") and
+  `git branch -D nonexistent-branch-xyz` returns `Blocked by configuration policy`. The initial
+  commit, the policy refresh commit, and this docs commit are pushed to `origin/main` on the
+  SHA-256 GitHub repository.
+- User-authorized protected-file updates (policy/agent audit fixes, plugin allowlist restore, and
+  the git push/fetch/pull allow) were applied via staged files in `/tmp/opencode/` because the
+  self-lock blocked edit tools; the current files are locked again. The first push used a staged
+  one-time script before push became allowed by policy.
 
 ## Open items
 

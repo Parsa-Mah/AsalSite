@@ -59,7 +59,7 @@ The installed command lives at `~/.local/bin/ocasal` and is a copy of `scripts/o
   - **Vercel (`vercel-labs/agent-skills`, 1):** `web-design-guidelines` — code-level accessibility/UX QA alongside visual checks.
   - React-only skills from the reference project (`gsap-react`, `vercel-react-best-practices`, `vercel-composition-patterns`, `vercel-react-view-transitions`) were intentionally not copied.
 - **Project subagents (`.opencode/agents/`):** read-only `reviewer`, `security-auditor`, `docs-sync-auditor`, `ui-critic`. Invocation triggers are in [AGENTS.md](AGENTS.md).
-- **Hardened local policy (`.opencode/opencode.jsonc`, tracked):** allowlists the local `searxng` MCP, built-in/installed plugins, reviewed skills, built-in `explore`/`general` subagents, and the four project subagents; denies `webfetch`/`websearch`, external directories except `/tmp/opencode/*`, sensitive credential paths, destructive/exfiltration shell commands, inline interpreter/eval tricks, and locks edit tools out of `.opencode/`, `.agents/`, `.git/`, `.github/`, and OpenCode config files. Edit it only outside OpenCode; it is defense-in-depth, not an OS sandbox (the shell tool can bypass patterns) — see [docs/AUDIT.md](docs/AUDIT.md).
+- **Hardened local policy (`.opencode/opencode.jsonc`, tracked):** allowlists the local `searxng` MCP, built-in/installed plugins, reviewed skills, built-in `explore`/`general` subagents, and the four project subagents; denies `webfetch`/`websearch`, external directories except `/tmp/opencode/*`, sensitive credential paths, destructive/exfiltration shell commands, inline interpreter/eval tricks, and locks edit tools out of `.opencode/`, `.agents/`, `.git/`, `.github/`, and OpenCode config files. Non-destructive git (`status`/`diff`/`log`/`show`/`add`/`commit`/`fetch`/`pull`/`push`) is allowed; destructive git and `clone`/`remote`/`submodule`/`config` stay denied. Edit it only outside OpenCode; it is defense-in-depth, not an OS sandbox (the shell tool can bypass patterns) — see [docs/AUDIT.md](docs/AUDIT.md).
 - **Machine-level plugins (global user config, not repo requirements):** codebase-index, Visual Inspector (`/inspect`), and Design System (`/design-system*`); MCP `searxng`; Google Chrome at `/usr/bin/google-chrome` for visual verification.
 - Only `.opencode/index/` (runtime index cache) is gitignored; the policy, agents, skills, and `skills-lock.json` are tracked.
 
@@ -71,6 +71,10 @@ The installed command lives at `~/.local/bin/ocasal` and is a copy of `scripts/o
 | [AGENTS.md](AGENTS.md) | Agent workflow, trust boundary, constraints, subagents |
 | [AIHelper.md](AIHelper.md) | Compact orientation index for AI agents |
 | [docs/AUDIT.md](docs/AUDIT.md) | OpenCode tooling/agent-security notes, policy limits, injection threat model |
+
+## License
+
+Licensed under [Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/): you may share and adapt this project for **non-commercial purposes only**, provided you give **appropriate credit** to AsalSite / Asal, link to the license, and indicate if changes were made. Commercial use requires prior written permission. See [LICENSE](LICENSE) for the full legal code.
 
 ## Privacy
 
