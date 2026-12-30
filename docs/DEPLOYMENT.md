@@ -1,12 +1,11 @@
 # DEPLOYMENT.md — AsalSite hosting plan
 
 Status: Phase 1 static preview is deployed on the lab VM via `scripts/deploy-vm.sh` (`asalsite`
-nginx site on a free HTTP port in `8080`–`8099`, served from `/var/www/asal`); the updated script
-includes the static `/learn` landing/login shell and the i18n assets (`assets/i18n/fr.json`,
-`assets/i18n/en.json`, `assets/js/i18n.js`), which publish on the next deploy run. The Phase 2
-backend is not started. AsalSite targets the self-hosted lab VM first, with a production host
-later. The lab VM already hosts another project (AriaEnglishClub); AsalSite must stay completely
-separate.
+nginx site on a free HTTP port in `8080`–`8099`, served from `/var/www/asal`); the deployed
+preview includes `/`, `/en/`, the static `/learn` landing/login shell, and the i18n assets
+(`assets/i18n/fr.json`, `assets/i18n/en.json`, `assets/js/i18n.js`). The Phase 2 backend is not
+started. AsalSite targets the self-hosted lab VM first, with a production host later. The lab VM
+already hosts another project (AriaEnglishClub); AsalSite must stay completely separate.
 
 ## Test VM (lab, shared with AriaEnglishClub)
 
@@ -31,11 +30,10 @@ The Phase 1 static preview is live; verify availability and adjust only with the
 before expanding this layout for Phase 2:
 
 - OS user: `asal` (separate from `aria`).
-- Static public webroot: `/var/www/asal` (Phase 1 preview script; currently contains only
-  `index.html`, `en/`, and `assets/`, plus the hidden `.asal-managed` marker; the updated script
-  adds `learn/`, `assets/js/i18n.js`, and `assets/i18n/` on its next run, after which it contains
-  `index.html`, `en/`, `learn/`, and `assets/`). `content/`, `docs/`, `scripts/`, and tooling stay
-  out of the static webroot (learning content is server-side from Phase 2).
+- Static public webroot: `/var/www/asal` (Phase 1 preview script; contains `index.html`, `en/`,
+  `learn/`, and `assets/` (including `assets/js/i18n.js` and `assets/i18n/`), plus the hidden
+  `.asal-managed` marker). `content/`, `docs/`, `scripts/`, and tooling stay out of the static
+  webroot (learning content is server-side from Phase 2).
 - App directory: `/opt/asal/AsalSite`.
 - Environment file: `/etc/asal/asal.env` (never committed; secret values stay outside git).
 - Data directory: `/var/lib/asal` (including stored public share images, e.g. `/var/lib/asal/shares`).

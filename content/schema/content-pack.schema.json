@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "AsalSite learning content pack",
-  "description": "One content pack for a learning language, stored at content/<learningLanguage>/packs/<id>.json. Game-specific item payloads live in each item's data object and get their own schemas when game types are chosen in Phase 2.",
+  "description": "One content pack for a learning language, stored at content/<learningLanguage>/packs/<id>.json. Game-specific item payloads live in each item's data object; payload schemas for the first game types (conjugation, vocabulary) and the packs themselves will be added in Phase 2 (none exist yet).",
   "type": "object",
   "additionalProperties": false,
   "required": [

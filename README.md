@@ -1,6 +1,6 @@
 # AsalSite
 
-Personal website for Asal Mahtab, a French language teacher, and a planned companion app to help learners practise French. Currently a plain static site (HTML, CSS, vanilla JavaScript): a bilingual French-first teacher page (`/` in French, `/en/` in English) with draft copy, deployed as a static preview on the lab VM, a static `/learn` landing/login shell (no backend yet; the login preview is disabled), UI locale catalogs with a small runtime (`assets/i18n/`, `assets/js/i18n.js`), and a learning-content taxonomy/schema (`content/`). The deploy script includes `/learn/` and the i18n assets and publishes them on the next deploy run. No build step or dependencies yet. Plans: [docs/PRODUCT.md](docs/PRODUCT.md) (scope, sharing defaults, roadmap), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (stack, i18n/content, events, dashboard, sharing), [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) (hosting, Phase 1 preview deploy). Features will be added step by step.
+Personal website for Asal Mahtab, a French language teacher, and a planned companion app to help learners practise French. Currently a plain static site (HTML, CSS, vanilla JavaScript): a bilingual French-first teacher page (`/` in French, `/en/` in English) with draft copy, deployed as a static preview on the lab VM, a static `/learn` landing/login shell (no backend yet; the login preview is disabled), UI locale catalogs with a small runtime (`assets/i18n/`, `assets/js/i18n.js`), and a learning-content taxonomy/schema (`content/`). The deployed static preview includes `/learn/` and the i18n assets (the deploy script installs them on every run). No build step or dependencies yet. Plans: [docs/PRODUCT.md](docs/PRODUCT.md) (scope, sharing defaults, roadmap), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (stack, i18n/content, events, dashboard, sharing), [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) (hosting, Phase 1 preview deploy). Features will be added step by step.
 
 ## Preview locally
 
@@ -34,7 +34,7 @@ AsalSite/
 ├── content/
 │   ├── schema/
 │   │   ├── taxonomy.schema.json      # levels + skill tags schema
-│   │   └── content-pack.schema.json  # pack/item envelope schema (game payloads later)
+│   │   └── content-pack.schema.json  # pack/item envelope schema (game payload schemas pending)
 │   └── fr/
 │       └── taxonomy.json    # CEFR levels + starter skill tags for French content
 ├── scripts/

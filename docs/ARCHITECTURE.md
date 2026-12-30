@@ -3,10 +3,10 @@
 Status: Phase 1 foundations in place; backend not yet implemented. The current site is a static
 HTML/CSS/JS bilingual teacher page (`/` FR, `/en/` EN) with draft copy plus a static `/learn`
 landing/login shell (no backend; login preview disabled), UI locale catalogs with a small runtime,
-and a learning-content taxonomy/schema. The teacher page is deployed as a Phase 1 static preview
-and the deploy script includes `/learn/` plus the i18n assets (re-run outside OpenCode to
-publish). Product scope and roadmap are in [PRODUCT.md](PRODUCT.md); hosting is in
-[DEPLOYMENT.md](DEPLOYMENT.md).
+and a learning-content taxonomy/schema. The Phase 1 static preview is deployed on the lab VM and
+includes `/`, `/en/`, `/learn/`, and the i18n assets (redeploy outside OpenCode with
+`bash scripts/deploy-vm.sh`). Product scope and roadmap are in [PRODUCT.md](PRODUCT.md);
+hosting is in [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## Stack and dependency policy
 
@@ -18,11 +18,11 @@ publish). Product scope and roadmap are in [PRODUCT.md](PRODUCT.md); hosting is 
 - **Dependency policy:** prefer hand-rolled when straightforward and safe. Add a library only when
   it is secure, actively maintained, and explicitly approved by the user. Never hand-roll password
   hashing or cryptographic primitives — use `node:crypto` (`scrypt`, `randomBytes`,
-  `timingSafeEqual`) or a vetted library. The auth flow (sessions, CSRF/Origin checks, rate
-  limiting) is planned on Node built-ins with security review; any external auth library requires
-  explicit approval. Phase 2 commits `package.json` with pinned `pg`, a lockfile, and Node 22
-  `engines`; deploys use `npm ci --omit=dev`, and transitive dependencies are covered by the
-  security audit.
+  `timingSafeEqual`) or a vetted library. The auth flow (sessions, recovery codes, CSRF/Origin
+  checks, rate limiting) is planned on Node built-ins with security review; any external auth
+  library requires explicit approval. Phase 2 commits `package.json` with pinned `pg`, a lockfile,
+  and Node 22 `engines`; deploys use `npm ci --omit=dev`, and transitive dependencies are covered by
+  the security audit.
 - **Privacy:** no third-party trackers, analytics, embeds, or SDKs; no secrets in client code or
   git.
 
@@ -31,9 +31,8 @@ publish). Product scope and roadmap are in [PRODUCT.md](PRODUCT.md); hosting is 
 - `/` — static teacher pages for Asal Mahtab (built): French default at `index.html`, English
   alternate at `en/index.html`, sharing `assets/css/styles.css` tokens and `assets/js/script.js`.
 - `/learn` — static French landing/login shell built as `learn/index.html` (disabled login preview,
-  no backend; included in the Phase 1 static preview deploy script and publishes on the next
-  deploy run); the backend app shell (login/signup, game views, dashboard, share creation) is
-  planned for later phases.
+  no backend; included in the deployed Phase 1 static preview); the backend app shell (login/signup,
+  game views, dashboard, share creation) is planned for later phases.
 - **i18n:** UI strings for app/dynamic UI live in `assets/i18n/<locale>.json` (one catalog per
   locale: `schemaVersion`, `locale`, `label`, `dir`, and a flat `strings` map; keys, `{placeholder}`
   sets, and plain-text rules match across locales). `assets/js/i18n.js` exposes `AsalI18n`
@@ -52,8 +51,10 @@ publish). Product scope and roadmap are in [PRODUCT.md](PRODUCT.md); hosting is 
   language is a new `content/<lang>/` taxonomy plus packs (and matching `skills.*`/`levels.*`
   labels in every UI catalog), not new code. Default locale and first
   learning language: French. The initial French taxonomy (`content/fr/taxonomy.json`, CEFR
-  A1–C2 and starter skill tags) is editable; no content packs exist yet because game/puzzle types
-  are an open Phase 2 decision.
+  A1–C2 and starter skill tags) is editable. First game types decided 2026-12-31: conjugation and
+  vocabulary, with curated guest versions and login-only procedural selection sharing one
+  item/question engine; first content packs target CEFR A1 only. Game-specific item `data` payload
+  schemas for these types and the packs will be added in Phase 2 (no packs exist yet).
 - **Guest vs. logged in:** curated fixed games are public and leave no application-level
   statistics, events, or analytics (normal server access logs are operational only); procedural/
   personalized games and the dashboard require login.
@@ -98,12 +99,15 @@ publish). Product scope and roadmap are in [PRODUCT.md](PRODUCT.md); hosting is 
 
 - Node server listens on `127.0.0.1:3100` behind nginx; dedicated PostgreSQL database `asal_prod`
   and role (see [DEPLOYMENT.md](DEPLOYMENT.md)).
-- **Auth:** identifier pending decision (email or username); passwords hashed with `scrypt`;
-  random session tokens; `HttpOnly`, `Secure`, `SameSite` cookies; CSRF/Origin checks; rate
-  limiting; sessions revocable. Secrets live in `/etc/asal/asal.env`, never in git.
-- **Data:** users, sessions, practice events, content/skill metadata, share links and share images;
-  entitlements added in Phase 4. Account deletion removes credentials, practice events, shares,
-  and share images; export and retention policy are finalized in Phase 2.
+- **Auth:** username + password (decided 2026-12-31; no email collection); passwords hashed with
+  `scrypt`; single-use recovery codes generated at signup (hashed at rest) for self-service reset,
+  with teacher-assisted reset as fallback; random session tokens; `HttpOnly`, `Secure`, `SameSite`
+  cookies; CSRF/Origin checks; rate limiting; sessions revocable. Secrets live in
+  `/etc/asal/asal.env`, never in git.
+- **Data:** users (including hashed recovery codes), sessions, practice events, content/skill
+  metadata, share links and share images; entitlements added in Phase 4. Account deletion removes
+  credentials, practice events, shares, and share images; export and retention policy are
+  finalized in Phase 2.
 - **API:** JSON endpoints under `/api/`; public share pages and OG meta rendered server-side.
 - **Input safety:** user input and exercise content are untrusted data; validate, length-limit,
   and contextually escape server-side; security audit before Phase 2 deploy.
