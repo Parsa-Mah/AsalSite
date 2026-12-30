@@ -1,8 +1,8 @@
 # ARCHITECTURE.md — AsalSite technical plan
 
 Status: approved plan; backend not yet implemented. The current site is a static HTML/CSS/JS
-scaffold. Product scope and roadmap are in [PRODUCT.md](PRODUCT.md); hosting is in
-[DEPLOYMENT.md](DEPLOYMENT.md).
+bilingual teacher page (`/` FR, `/en/` EN) with draft copy; `/learn` is not started. Product
+scope and roadmap are in [PRODUCT.md](PRODUCT.md); hosting is in [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## Stack and dependency policy
 
@@ -22,20 +22,23 @@ scaffold. Product scope and roadmap are in [PRODUCT.md](PRODUCT.md); hosting is 
 - **Privacy:** no third-party trackers, analytics, embeds, or SDKs; no secrets in client code or
   git.
 
-## Frontend structure (planned)
+## Frontend structure
 
-- `/` — static teacher pages for Asal Mahtab.
-- `/learn` — app shell: login/signup, game views, dashboard, share creation.
-- **i18n:** UI strings live in per-locale files (French first) and HTML gets correct `lang`
+- `/` — static teacher pages for Asal Mahtab (built): French default at `index.html`, English
+  alternate at `en/index.html`, sharing `assets/css/styles.css` tokens and `assets/js/script.js`.
+- `/learn` — app shell (planned): login/signup, game views, dashboard, share creation.
+- **i18n:** UI strings live in per-locale files/pages (French first) and HTML gets correct `lang`
   attributes. **Learning content** is separate from UI strings: content packs are grouped by
   learning language and tagged with skills and level, so a new learning language is new content,
   not new code. Default locale and first learning language: French.
 - **Guest vs. logged in:** curated fixed games are public and leave no application-level
   statistics, events, or analytics (normal server access logs are operational only); procedural/
   personalized games and the dashboard require login.
-- **Locale strategy (settle in Phase 1):** default French, with URL-prefixed locales or per-locale
-  static pages and `hreflang`; no runtime framework. Static links stay relative so pages work from
-  disk — `/learn` ships as `learn/index.html` with relative assets; `/s/` and APIs are server-only.
+- **Locale strategy (Phase 1):** default French with per-locale static pages — `/` (`index.html`,
+  `lang="fr"`) and `/en/` (`en/index.html`, `lang="en"`), a header language switch, relative
+  `hreflang` alternates, and shared relative assets; future locales follow the same pattern, with
+  no runtime framework. Static links stay relative so pages work from disk — `/learn` ships as
+  `learn/index.html` with relative assets; `/s/` and APIs are server-only.
 
 ## Practice events and time tracking
 

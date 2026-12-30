@@ -1,6 +1,6 @@
 # AsalSite
 
-Personal website for Asal Mahtab, a French language teacher, and a planned companion app to help learners practise French. Currently a plain static scaffold (HTML, CSS, vanilla JavaScript) with placeholder content: no build step, dependencies, or backend yet. Plans: [docs/PRODUCT.md](docs/PRODUCT.md) (scope, sharing defaults, roadmap), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (stack, i18n, events, dashboard, sharing), [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) (self-hosted test VM). Features will be added step by step.
+Personal website for Asal Mahtab, a French language teacher, and a planned companion app to help learners practise French. Currently a plain static site (HTML, CSS, vanilla JavaScript): a bilingual French-first teacher page (`/` in French, `/en/` in English) with draft copy, deployed as a static preview on the lab VM; `/learn` and the backend are not started. No build step or dependencies yet. Plans: [docs/PRODUCT.md](docs/PRODUCT.md) (scope, sharing defaults, roadmap), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (stack, i18n, events, dashboard, sharing), [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) (hosting, Phase 1 preview deploy). Features will be added step by step.
 
 ## Preview locally
 
@@ -10,23 +10,28 @@ Open `index.html` in a browser, or serve the folder from the repository root:
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Then visit <http://localhost:8000>. Asset paths (`assets/...`) resolve from the repository root, so keep previewing from there. Keep `--bind 127.0.0.1` (or open `index.html` directly): binding to all interfaces while serving the repo root would expose dotfiles such as `.opencode/`, `.agents/`, and `.git/` to the local network.
+Then visit <http://localhost:8000> for French or <http://localhost:8000/en/> for English. Asset paths are relative (`assets/...` from `/`, `../assets/...` from `/en/`), so keep previewing from the repository root. Keep `--bind 127.0.0.1` (or open `index.html` directly): binding to all interfaces while serving the repo root would expose dotfiles such as `.opencode/`, `.agents/`, and `.git/` to the local network.
+
+The lab VM preview is deployed; update it with `bash scripts/deploy-vm.sh` from an interactive terminal outside OpenCode (the policy blocks SSH inside OpenCode); see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ## Project layout
 
 ```text
 AsalSite/
-├── index.html               # page entry
+├── index.html               # French teacher page entry
+├── en/
+│   └── index.html           # English teacher page
 ├── assets/
-│   ├── css/styles.css       # styling, tokens, responsive layout, dark mode
-│   └── js/script.js         # mobile nav and footer year
+│   ├── css/styles.css       # tokens, layout, light/dark schemes, responsive nav
+│   └── js/script.js         # mobile nav (focus/Escape/outside close) and footer year
 ├── scripts/
 │   ├── ocasal.sh            # OpenCode launcher (installed as `ocasal`)
+│   ├── deploy-vm.sh         # static VM preview deploy over SSH/nginx (run outside OpenCode)
 │   └── check-links.py       # relative Markdown link checker
 ├── docs/
 │   ├── PRODUCT.md           # product scope, sharing defaults, roadmap
 │   ├── ARCHITECTURE.md      # stack, i18n, events, dashboard, sharing, auth plan
-│   ├── DEPLOYMENT.md        # test VM layout and ports for self-hosting
+│   ├── DEPLOYMENT.md        # test VM layout, Phase 1 preview deploy, ports/checklist
 │   └── AUDIT.md             # OpenCode tooling and agent-security notes
 ├── .agents/skills/          # project-scoped UI/motion skills (pinned)
 ├── .opencode/agents/        # read-only project subagents
@@ -75,7 +80,7 @@ The installed command lives at `~/.local/bin/ocasal` and is a copy of `scripts/o
 | [AIHelper.md](AIHelper.md) | Compact orientation index for AI agents |
 | [docs/PRODUCT.md](docs/PRODUCT.md) | Product scope, learner features, sharing defaults, roadmap, open decisions |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Technical plan: dependency policy, i18n/content, events, dashboard, sharing, backend |
-| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Test VM details, planned AsalSite layout/ports, deploy checklist, production gaps |
+| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Test VM details, Phase 1 static preview deploy script/env vars, Phase 2 layout/ports/checklist, production gaps |
 | [docs/AUDIT.md](docs/AUDIT.md) | OpenCode tooling/agent-security notes, policy limits, injection threat model |
 
 ## License

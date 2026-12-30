@@ -1,8 +1,9 @@
 # AUDIT.md — AsalSite tooling and agent security
 
 This file records development-time OpenCode tooling and AI-injection hardening, separate from the
-site's own (currently minimal) security surface. The site is a static HTML/CSS/JS scaffold, so the
-main risks today are repo/tooling trust and future app features (forms, backend, AI).
+site's own (currently minimal) security surface. The site is a static HTML/CSS/JS bilingual
+teacher page (no backend yet), so the main risks today are repo/tooling trust and future app
+features (forms, backend, AI).
 
 ## Trust boundary and injection threat model
 

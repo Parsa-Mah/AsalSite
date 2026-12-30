@@ -1,9 +1,10 @@
 # PRODUCT.md — AsalSite product plan
 
-Status: product plan approved 2026-12-30; implementation not started; open decisions listed below.
-The repository is still the placeholder static scaffold. This file owns product scope, learner
-features, sharing defaults, and the roadmap; technical design lives in
-[ARCHITECTURE.md](ARCHITECTURE.md).
+Status: product plan approved 2026-12-30; Phase 1 in progress — bilingual teacher page built
+with draft copy and deployed as a static preview on the lab VM; `/learn` and backend not started;
+open decisions listed below.
+This file owns product scope, learner features, sharing defaults, and the roadmap; technical
+design lives in [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## Purpose and identity
 
@@ -13,12 +14,15 @@ features, sharing defaults, and the roadmap; technical design lives in
   introduction.
 - Initial language is **French** for both the interface and learning content. The architecture
   separates UI locales from learning languages so more of each can be added later without new code.
+- Teacher section is **French-first bilingual** (decided 2026-12-30): French at `/`, English at
+  `/en/`, with a header language switch and relative `hreflang` alternates.
 
 ## Site areas
 
 | Path | Area | Access |
 | --- | --- | --- |
-| `/` | Teacher introduction (Asal Mahtab, teaching approach, lessons, contact) | Public |
+| `/` | Teacher introduction in French (Asal Mahtab, teaching approach, lessons, contact) | Public |
+| `/en/` | English version of the teacher introduction | Public |
 | `/learn` | Practice app: games, puzzles, login, learner dashboard | Public landing/login; games partially public, dashboard login-only |
 | `/s/<token>` | Public share page for a learner-created progress share | Public with unguessable link, opt-in, `noindex` |
 
@@ -69,7 +73,7 @@ Sharing is opt-in per link; dashboards stay private. Defaults approved:
 
 | Phase | Scope | Status |
 | --- | --- | --- |
-| 1. Teacher section + static foundations | `/` copy/design for Asal Mahtab, `/learn` landing/login shell, i18n string system, content schema with skill tags and levels, visual direction. Static, no backend. | Next — not started |
+| 1. Teacher section + static foundations | `/` + `/en/` copy/design for Asal Mahtab, `/learn` landing/login shell, i18n string system, content schema with skill tags and levels, visual direction. Static, no backend. | In progress — FR/EN teacher page built with draft copy and deployed as a static preview (warm editorial direction); remaining `/learn` shell, i18n system, content schema |
 | 2. Backend + accounts + games | Approved Node/PostgreSQL stack deployed to test VM; auth; curated guest games (no tracking); login-only procedural games with practice events and active-time tracking. | Planned |
 | 3. Dashboard + public sharing | Full login-only dashboard and public share pages/cards shipped together. | Planned |
 | 4. Monetization | Generous free tier, server-side entitlements, payment provider. | Planned — details later |
@@ -79,7 +83,8 @@ Sharing is opt-in per link; dashboards stay private. Defaults approved:
 - Login identifier: email + password (recommended) or username + password (more student-friendly)?
   Decide when starting Phase 2.
 - First game/puzzle types and content packs: decide when starting Phase 2.
-- Teacher section language mix (French-only vs. bilingual): confirm when starting Phase 1.
 - Monetization tiers, pricing, and payment provider: decide in Phase 4.
-- Data export/retention policy and locale URL strategy: finalize in Phases 1–2.
+- Data export/retention policy: finalize in Phase 2.
+- Teacher contact address and final FR/EN copy: owner to confirm before launch; the page currently
+  uses draft copy and the placeholder `hello@example.com`.
 - Production hosting domain/TLS: later; test VM comes first.

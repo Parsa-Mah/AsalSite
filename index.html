@@ -1,76 +1,182 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Asal — personal website." />
-  <title>Asal</title>
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f8f2e8" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#191714" media="(prefers-color-scheme: dark)" />
+  <meta name="description" content="Asal Mahtab, professeure de français : conversation, grammaire et écrit, prononciation. Apprendre le français avec chaleur et clarté." />
+  <title>Asal Mahtab — Professeure de français</title>
+  <link rel="alternate" hreflang="fr" href="index.html" />
+  <link rel="alternate" hreflang="en" href="en/index.html" />
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
 <body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+
   <header class="site-header">
-    <a class="brand" href="#top">Asal</a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-      Menu
-    </button>
-    <nav id="site-nav" class="site-nav" aria-label="Main">
-      <a href="#about">About</a>
-      <a href="#work">Work</a>
+    <a class="brand" href="index.html" translate="no">Asal Mahtab</a>
+
+    <nav id="site-nav" class="site-nav" aria-label="Navigation principale">
+      <a href="#approche">Approche</a>
+      <a href="#cours">Cours</a>
       <a href="#contact">Contact</a>
     </nav>
+
+    <div class="header-tools">
+      <nav class="lang-switch" aria-label="Langue">
+        <span class="lang-current" lang="fr" aria-current="true">FR</span>
+        <span class="lang-sep" aria-hidden="true">/</span>
+        <a href="en/index.html" lang="en" hreflang="en">EN</a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        Menu
+      </button>
+    </div>
   </header>
 
-  <main id="top">
-    <section class="hero">
-      <p class="eyebrow">Welcome</p>
-      <h1>Hi, I&rsquo;m Asal.</h1>
-      <p class="lede">
-        This is my corner of the web &mdash; a place for the things I make,
-        write, and care about.
-      </p>
-      <div class="actions">
-        <a class="button" href="#work">See my work</a>
-        <a class="button button-ghost" href="#contact">Get in touch</a>
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Professeure de français</p>
+        <h1 id="hero-title">Le français, avec chaleur et clarté.</h1>
+        <p class="lede">
+          Je m’appelle Asal Mahtab et j’enseigne le français avec une idée simple&nbsp;:
+          apprendre une langue demande de la méthode, de la pratique régulière et un
+          peu de douceur.
+        </p>
+        <div class="actions">
+          <a class="button" href="#contact">Prendre contact</a>
+          <a class="button button-ghost" href="#cours">Découvrir les cours</a>
+        </div>
+      </div>
+
+      <aside class="name-note" aria-labelledby="name-note-title">
+        <svg class="name-motif" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+          <path class="motif-moon" d="M74 18a44 44 0 1 0 20 78 36 36 0 1 1-20-78Z" />
+          <circle class="motif-dot" cx="94" cy="40" r="3.5" />
+          <path class="motif-drop" d="M32 64c-8 12-12 19-12 26a12 12 0 0 0 24 0c0-7-4-14-12-26Z" />
+        </svg>
+        <p class="note-kicker">Mon nom</p>
+        <h2 id="name-note-title" class="note-title">Asal, le miel.<br />Mahtab, le clair de lune.</h2>
+        <p class="note-text">
+          Deux mots persans qui disent bien ma façon d’enseigner&nbsp;: la douceur du
+          miel et la lumière qui aide à voir clair.
+        </p>
+      </aside>
+    </section>
+
+    <section id="approche" class="section" aria-labelledby="approche-title">
+      <div class="section-aside">
+        <h2 id="approche-title">L’approche</h2>
+      </div>
+      <div class="section-main">
+        <p class="section-lede">
+          Un cours de langue réussi ne repose pas sur des listes à mémoriser, mais sur
+          une compréhension claire et sur l’envie de s’exprimer. Je vous aide à poser
+          des bases solides, puis à les mettre en pratique dans des situations
+          concrètes.
+        </p>
+        <ol class="principles">
+          <li>
+            <span class="principle-num" aria-hidden="true">01</span>
+            <div>
+              <h3>La clarté avant tout</h3>
+              <p>
+                Chaque point de grammaire ou de prononciation est expliqué simplement,
+                avec des exemples vivants.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="principle-num" aria-hidden="true">02</span>
+            <div>
+              <h3>La pratique, sans pression</h3>
+              <p>
+                On parle, on écrit, on se trompe et on recommence&nbsp;: c’est comme
+                ça qu’une langue devient naturelle.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="principle-num" aria-hidden="true">03</span>
+            <div>
+              <h3>Un rythme sur mesure</h3>
+              <p>
+                Les séances s’adaptent à vos objectifs, à votre niveau et à votre
+                emploi du temps.
+              </p>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <section id="about" class="section">
-      <h2>About</h2>
-      <p>
-        A short introduction goes here. Replace this text with your own story
-        &mdash; who you are, what you do, and what you&rsquo;re excited about.
-      </p>
-    </section>
-
-    <section id="work" class="section">
-      <h2>Work</h2>
-      <div class="cards">
-        <article class="card">
-          <h3>Project one</h3>
-          <p>Describe a project, what you built, and why it matters.</p>
-        </article>
-        <article class="card">
-          <h3>Project two</h3>
-          <p>Describe a project, what you built, and why it matters.</p>
-        </article>
-        <article class="card">
-          <h3>Project three</h3>
-          <p>Describe a project, what you built, and why it matters.</p>
-        </article>
+    <section id="cours" class="section" aria-labelledby="cours-title">
+      <div class="section-aside">
+        <h2 id="cours-title">Les cours</h2>
+      </div>
+      <div class="section-main">
+        <p class="section-lede">
+          Les séances s’organisent autour de ce dont vous avez besoin pour avancer.
+          Voici les trois axes de travail principaux&nbsp;; ils peuvent se combiner
+          librement.
+        </p>
+        <ul class="lesson-list">
+          <li class="lesson">
+            <h3>Conversation</h3>
+            <p>
+              Discuter de sujets qui vous tiennent à cœur ou de situations du
+              quotidien — voyage, travail, études — pour gagner en aisance à l’oral et
+              enrichir votre vocabulaire.
+            </p>
+          </li>
+          <li class="lesson">
+            <h3>Grammaire et écrit</h3>
+            <p>
+              Reprendre les bases ou approfondir les temps, les accords et la
+              construction des phrases, avec des exercices d’écriture ciblés et des
+              retours personnalisés.
+            </p>
+          </li>
+          <li class="lesson">
+            <h3>Prononciation</h3>
+            <p>
+              Travailler les sons du français, le rythme et l’intonation, pour parler
+              avec plus d’assurance et vous faire comprendre plus facilement.
+            </p>
+          </li>
+        </ul>
+        <p class="section-note">
+          Un objectif précis en tête — un examen, un entretien, un voyage&nbsp;?
+          Parlons-en pour construire un parcours qui vous corresponde.
+        </p>
       </div>
     </section>
 
-    <section id="contact" class="section">
-      <h2>Contact</h2>
-      <p>
-        Want to say hello? Email me at
-        <a href="mailto:hello@example.com">hello@example.com</a>.
-      </p>
+    <section id="contact" class="section" aria-labelledby="contact-title">
+      <div class="section-aside">
+        <h2 id="contact-title">Contact</h2>
+      </div>
+      <div class="section-main">
+        <p class="section-lede">
+          Une question, une envie de commencer ou simplement besoin d’en savoir
+          plus&nbsp;? Écrivez-moi, je serai ravie de vous répondre.
+        </p>
+        <div class="actions">
+          <a class="button" href="mailto:hello@example.com">M’écrire</a>
+          <span class="contact-address">hello@example.com</span>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>&copy; <span id="year"></span> Asal. All rights reserved.</p>
+    <p>
+      © <span id="year">2026</span> Asal Mahtab ·
+      <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license">Site sous licence CC BY-NC 4.0</a>
+    </p>
   </footer>
 
   <script src="assets/js/script.js"></script>
