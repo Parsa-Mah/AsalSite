@@ -344,12 +344,7 @@
     { "action": "tool.use", "resource": "shell:git filter-repo*", "effect": "deny" },
     { "action": "tool.use", "resource": "shell:git clone *", "effect": "deny" },
     { "action": "tool.use", "resource": "shell:*git clone *", "effect": "deny" },
-    { "action": "tool.use", "resource": "shell:git fetch *", "effect": "deny" },
-    { "action": "tool.use", "resource": "shell:*git fetch *", "effect": "deny" },
-    { "action": "tool.use", "resource": "shell:git pull *", "effect": "deny" },
-    { "action": "tool.use", "resource": "shell:*git pull *", "effect": "deny" },
-    { "action": "tool.use", "resource": "shell:git push *", "effect": "deny" },
-    { "action": "tool.use", "resource": "shell:*git push *", "effect": "deny" },
+    // Non-destructive sync/publish to origin is allowed: git fetch / git pull / git push.
     { "action": "tool.use", "resource": "shell:git remote *", "effect": "deny" },
     { "action": "tool.use", "resource": "shell:*git remote *", "effect": "deny" },
     { "action": "tool.use", "resource": "shell:git submodule *", "effect": "deny" },

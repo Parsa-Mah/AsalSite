@@ -32,7 +32,7 @@ Static website introducing French language teacher Asal and, over time, a compan
 - **Static-first:** no framework/build/dependency without explicit user approval; asset paths (`assets/...`) resolve from repo root — preview from there.
 - **UI work:** load only relevant skills per [AGENTS.md](AGENTS.md); before UI handoff load `anti-ui-slop` + `web-design-guidelines`, run `node .agents/skills/anti-ui-slop/scripts/count-finish.mjs --radius 8,12,16 <changed files>`, and visually verify or state it was not possible.
 - **French content & privacy:** proper accents/typography, `lang="fr"` on French passages; no third-party trackers/embeds or visitor/student data collection without approval.
-- **Git:** do not commit/push unless asked; `git push` and remote changes are denied by policy — the user pushes outside OpenCode.
+- **Git:** do not commit/push unless asked; non-destructive git (`status`/`diff`/`log`/`show`/`add`/`commit`/`fetch`/`pull`/`push`) is allowed, while destructive git and remote-config changes stay denied.
 
 ## Decisions
 - 2026-12-30 - Plain static HTML/CSS/JS, no build step - simple personal site; stay static-first until a learning app needs more.

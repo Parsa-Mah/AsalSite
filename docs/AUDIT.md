@@ -32,10 +32,11 @@ Mitigations in this repo:
   `.config/opencode`), `.env*` (except read/edit of committed templates), and `local-notes/`.
   Shell denials add friction for writes to protected paths/root configs, credential and
   `local-notes` paths, all `.env*` paths, privilege/remote/exfil tools (including wrapped and
-  absolute-path variants), package runners, outbound/destructive git (including `-C`, `-c`,
-  `--git-dir`, `config`), destructive filesystem/process operations, obfuscation (`eval`,
-  `bash -c`/`-lc` and prefixes, `env`, `base64 -d`, inline `python`/`node`/`perl`/`ruby`/`php`),
-  and background persistence (`crontab`, `at`, `nohup`, `setsid`).
+  absolute-path variants), package runners, git clone/remote/submodule/config and destructive git
+  (including `-C`, `-c`, `--git-dir`), destructive filesystem/process operations, obfuscation
+  (`eval`, `bash -c`/`-lc` and prefixes, `env`, `base64 -d`, inline `python`/`node`/`perl`/`ruby`/
+  `php`), and background persistence (`crontab`, `at`, `nohup`, `setsid`). Non-destructive sync
+  and publish to `origin` (`git fetch`, `git pull`, `git push`) are intentionally allowed.
 - **Read-only subagents:** `reviewer`, `security-auditor`, `docs-sync-auditor`, `ui-critic` deny
   edit tools and nested subagents; the parent applies fixes after review.
 - **Privacy by default:** no third-party trackers/embeds or personal-data collection without
@@ -87,7 +88,9 @@ Mitigations in this repo:
   `@frontendxlab/opencode-visual-inspector`, `opencode-design-system`), reviewed skills, built-in
   `explore`/`general` subagents, and the four project subagents; denies browser web tools, remote
   pairing, external directories except `/tmp/opencode/*`, sensitive paths, dangerous shell patterns,
-  and locks edit tools out of config/skill/agent/VCS paths. Edit it only outside OpenCode (the edit
+  and locks edit tools out of config/skill/agent/VCS paths. It allows non-destructive git
+  (`status`/`diff`/`log`/`show`/`add`/`commit`/`fetch`/`pull`/`push`) while keeping destructive git,
+  `git clone`/`remote`/`submodule`/`config`, and `-C`/`-c` forms denied. Edit it only outside OpenCode (the edit
   tool is self-locked). Plugin allowlist entries must match the IDs the installed plugins report:
   tightening them to only `opencode.visual-inspector`/`codebase-index` disabled the index and
   Visual Inspector plugins, so the old matching entries plus `opencode.*` built-ins were restored.
