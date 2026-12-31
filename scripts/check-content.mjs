@@ -43,6 +43,41 @@ const PACK_REQUIRED_KEYS = [
   "title",
 ];
 const ITEM_KEYS = ["data", "id", "prompt", "type"];
+const CONJUGATION_DATA_KEYS = [
+  "verb",
+  "mood",
+  "tense",
+  "person",
+  "subject",
+  "answer",
+  "acceptedAnswers",
+  "explanation",
+];
+const CONJUGATION_REQUIRED_KEYS = ["verb", "mood", "tense", "person", "answer"];
+const PERSON_VALUES = new Set(["1s", "2s", "3s", "1p", "2p", "3p"]);
+const VOCABULARY_DATA_KEYS = [
+  "word",
+  "partOfSpeech",
+  "gender",
+  "definition",
+  "example",
+  "acceptedAnswers",
+  "explanation",
+];
+const VOCABULARY_REQUIRED_KEYS = ["word", "partOfSpeech", "definition"];
+const PARTS_OF_SPEECH = new Set([
+  "noun",
+  "verb",
+  "adjective",
+  "adverb",
+  "pronoun",
+  "determiner",
+  "preposition",
+  "conjunction",
+  "interjection",
+  "expression",
+]);
+const GENDERS = new Set(["masculine", "feminine"]);
 
 function fail(scope, message) {
   errors.push(`${scope}: ${message}`);
@@ -113,7 +148,12 @@ function checkSchemas() {
   if (!contentDirReady) {
     return;
   }
-  const schemaFiles = ["taxonomy.schema.json", "content-pack.schema.json"];
+  const schemaFiles = [
+    "taxonomy.schema.json",
+    "content-pack.schema.json",
+    "conjugation-item.schema.json",
+    "vocabulary-item.schema.json",
+  ];
   for (const fileName of schemaFiles) {
     const filePath = path.join(contentDir, "schema", fileName);
     const scope = `content/schema/${fileName}`;
@@ -207,6 +247,88 @@ function validateTaxonomy(taxonomy, language, scope, catalogs) {
   return { levels: new Set(levels), skills: new Set(skills) };
 }
 
+function validateDataKeys(data, allowedKeys, requiredKeys, scope) {
+  const keys = Object.keys(data).sort();
+  const unknown = keys.filter((key) => !allowedKeys.includes(key));
+  if (unknown.length > 0) {
+    fail(scope, `unknown data keys: ${unknown.join(", ")}`);
+  }
+  const missing = requiredKeys.filter((key) => !keys.includes(key));
+  if (missing.length > 0) {
+    fail(scope, `missing data keys: ${missing.join(", ")}`);
+  }
+}
+
+function validateAcceptedAnswers(data, scope) {
+  if (data.acceptedAnswers === undefined) {
+    return;
+  }
+  if (!Array.isArray(data.acceptedAnswers) || data.acceptedAnswers.length === 0) {
+    fail(scope, "acceptedAnswers must be a non-empty array when present");
+    return;
+  }
+  const seen = new Set();
+  for (const answer of data.acceptedAnswers) {
+    if (!isNonEmptyString(answer)) {
+      fail(scope, "acceptedAnswers entries must be non-empty strings");
+      continue;
+    }
+    if (seen.has(answer)) {
+      fail(scope, `duplicate accepted answer: ${answer}`);
+    }
+    seen.add(answer);
+  }
+}
+
+function validateConjugationData(data, scope) {
+  validateDataKeys(data, CONJUGATION_DATA_KEYS, CONJUGATION_REQUIRED_KEYS, scope);
+  if (!isNonEmptyString(data.verb)) {
+    fail(scope, "data.verb must be a non-empty string");
+  }
+  if (typeof data.mood !== "string" || !SKILL_PATTERN.test(data.mood)) {
+    fail(scope, "data.mood must be a lowercase kebab-case slug");
+  }
+  if (typeof data.tense !== "string" || !SKILL_PATTERN.test(data.tense)) {
+    fail(scope, "data.tense must be a lowercase kebab-case slug");
+  }
+  if (typeof data.person !== "string" || !PERSON_VALUES.has(data.person)) {
+    fail(scope, "data.person must be one of 1s, 2s, 3s, 1p, 2p, 3p");
+  }
+  if (data.subject !== undefined && !isNonEmptyString(data.subject)) {
+    fail(scope, "data.subject must be a non-empty string when present");
+  }
+  if (!isNonEmptyString(data.answer)) {
+    fail(scope, "data.answer must be a non-empty string");
+  }
+  validateAcceptedAnswers(data, scope);
+  if (data.explanation !== undefined && !isNonEmptyString(data.explanation)) {
+    fail(scope, "data.explanation must be a non-empty string when present");
+  }
+}
+
+function validateVocabularyData(data, scope) {
+  validateDataKeys(data, VOCABULARY_DATA_KEYS, VOCABULARY_REQUIRED_KEYS, scope);
+  if (!isNonEmptyString(data.word)) {
+    fail(scope, "data.word must be a non-empty string");
+  }
+  if (typeof data.partOfSpeech !== "string" || !PARTS_OF_SPEECH.has(data.partOfSpeech)) {
+    fail(scope, "data.partOfSpeech must be a known part of speech");
+  }
+  if (data.gender !== undefined && (typeof data.gender !== "string" || !GENDERS.has(data.gender))) {
+    fail(scope, "data.gender must be masculine or feminine when present");
+  }
+  if (!isNonEmptyString(data.definition)) {
+    fail(scope, "data.definition must be a non-empty string");
+  }
+  if (data.example !== undefined && !isNonEmptyString(data.example)) {
+    fail(scope, "data.example must be a non-empty string when present");
+  }
+  validateAcceptedAnswers(data, scope);
+  if (data.explanation !== undefined && !isNonEmptyString(data.explanation)) {
+    fail(scope, "data.explanation must be a non-empty string when present");
+  }
+}
+
 function validatePack(pack, fileName, language, taxonomyIndex, scope) {
   if (!isPlainObject(pack)) {
     fail(scope, "content pack must be a JSON object");
@@ -285,6 +407,12 @@ function validatePack(pack, fileName, language, taxonomyIndex, scope) {
     }
     if (!isPlainObject(item.data)) {
       fail(itemScope, "data must be a JSON object");
+    } else if (item.type === "conjugation") {
+      validateConjugationData(item.data, itemScope);
+    } else if (item.type === "vocabulary") {
+      validateVocabularyData(item.data, itemScope);
+    } else {
+      fail(itemScope, `unknown item type: ${item.type} (expected conjugation or vocabulary)`);
     }
   });
   return true;

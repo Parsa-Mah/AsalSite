@@ -3,9 +3,13 @@
 Status: Phase 1 static preview is deployed on the lab VM via `scripts/deploy-vm.sh` (`asalsite`
 nginx site on a free HTTP port in `8080`–`8099`, served from `/var/www/asal`); the deployed
 preview includes `/`, `/en/`, the static `/learn` landing/login shell, and the i18n assets
-(`assets/i18n/fr.json`, `assets/i18n/en.json`, `assets/js/i18n.js`). The Phase 2 backend is not
-started. AsalSite targets the self-hosted lab VM first, with a production host later. The lab VM
-already hosts another project (AriaEnglishClub); AsalSite must stay completely separate.
+(`assets/i18n/fr.json`, `assets/i18n/en.json`, `assets/js/i18n.js`). The current script also
+installs the standalone Wordle prototype (`/learn/wordle/` plus `assets/js/wordle.js` and
+`assets/js/wordle-words.js`) and the dictionary page (`/learn/dictionnaire/` plus
+`assets/js/dictionary.js` and `assets/js/dictionary-words.js`); redeploy outside OpenCode to
+publish them. The Phase 2 backend is not started. AsalSite targets the self-hosted lab VM first,
+with a production host later. The lab VM already hosts another project (AriaEnglishClub);
+AsalSite must stay completely separate.
 
 ## Test VM (lab, shared with AriaEnglishClub)
 
@@ -31,9 +35,11 @@ before expanding this layout for Phase 2:
 
 - OS user: `asal` (separate from `aria`).
 - Static public webroot: `/var/www/asal` (Phase 1 preview script; contains `index.html`, `en/`,
-  `learn/`, and `assets/` (including `assets/js/i18n.js` and `assets/i18n/`), plus the hidden
-  `.asal-managed` marker). `content/`, `docs/`, `scripts/`, and tooling stay out of the static
-  webroot (learning content is server-side from Phase 2).
+  `learn/` (including `learn/wordle/` and `learn/dictionnaire/`), and `assets/` (including
+  `assets/js/i18n.js`, `assets/js/wordle.js`, `assets/js/wordle-words.js`,
+  `assets/js/dictionary.js`, `assets/js/dictionary-words.js`, and `assets/i18n/`), plus the hidden
+  `.asal-managed` marker). `content/`, `docs/`, `scripts/`, `assets/data/`, and tooling stay out
+  of the static webroot (learning content is server-side from Phase 2).
 - App directory: `/opt/asal/AsalSite`.
 - Environment file: `/etc/asal/asal.env` (never committed; secret values stay outside git).
 - Data directory: `/var/lib/asal` (including stored public share images, e.g. `/var/lib/asal/shares`).
@@ -54,8 +60,9 @@ before expanding this layout for Phase 2:
   and future public pages — or configure explicit nginx denies for dotfiles and non-public paths (`content/`,
   `docs/`, `scripts/`, `AGENTS.md`, etc.); never expose `.git`, `.opencode`, or `.agents`. Add baseline
   security headers on the static and proxied routes: `Content-Security-Policy` (`default-src
-  'self'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action
-  'none'; frame-ancestors 'none'` — the static pages have no inline scripts or styles),
+  'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; frame-src
+  'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'` — the static pages have
+  no inline scripts or styles),
   `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, and
   `Permissions-Policy`.
 - Resource fit: no build step, minimal dependencies, share images rendered client-side and stored
@@ -72,17 +79,21 @@ bash scripts/deploy-vm.sh
 ```
 
 The script installs the current static files (`index.html`, `en/index.html`, `learn/index.html`,
-`assets/css/styles.css`, `assets/js/script.js`, `assets/js/i18n.js`, `assets/i18n/fr.json`,
+`learn/wordle/index.html`, `learn/dictionnaire/index.html`, `assets/css/styles.css`,
+`assets/js/script.js`, `assets/js/i18n.js`, `assets/js/wordle.js`, `assets/js/wordle-words.js`,
+`assets/js/dictionary.js`, `assets/js/dictionary-words.js`, `assets/i18n/fr.json`,
 `assets/i18n/en.json`) to `/var/www/asal` on the VM via SSH (marker file `.asal-managed`; extend
 the script when adding pages/assets — removed files are not pruned; new locale catalogs must be
-added to the script's required-file and install lists, currently only `fr.json` and `en.json` are
-deployed), and writes the separate nginx site `/etc/nginx/sites-available/asalsite` (enabled via
+added to the script's `DEPLOY_FILES` allowlist, remote staging checks, and install lines,
+currently only `fr.json` and `en.json` are deployed), and writes the separate nginx site
+`/etc/nginx/sites-available/asalsite` (enabled via
 `sites-enabled/asalsite`; refuses symlinks/unmanaged webroots/configs, backs up/restores the
 config if `nginx -t` or reload/start fails or is interrupted, and leaves Aria's files and blocks
 untouched). It picks the first free HTTP port in `8080`–`8099` (or reuses the existing `asalsite`
 port), adds baseline security headers, `Cache-Control: no-cache`, `disable_symlinks on`, and
 dotfile denies, runs `nginx -t`, reloads nginx (or starts it if inactive), and prints the preview
-URLs (`/`, `/en/`, `/learn/`). It requires local `ssh`/`tar`/`timeout` and an SSH user that
+URLs (`/`, `/en/`, `/learn/`, `/learn/wordle/`, `/learn/dictionnaire/`). It requires local
+`ssh`/`tar`/`timeout` and an SSH user that
 exists on the VM with `sudo` plus `nginx`/`ss`/`sed`/`awk`/`grep`/`install`/`mktemp`.
 
 | Variable | Default | Purpose |
@@ -119,7 +130,7 @@ the managed `asalsite` config.
    (`form-action`/`connect-src`) when the login form and API calls become active; if the Phase 1
    preview occupies `8080`, move it via `ASAL_HTTP_PORT` or retire it before adding the
    `8080`→`8443` redirect; run `nginx -t && systemctl reload nginx`.
-5. Verify `/`, `/en/`, `/learn/`, `/api` readiness, and `/s/<test-token>` over the VM port; never
+5. Verify `/`, `/en/`, `/learn/`, `/learn/wordle/`, `/learn/dictionnaire/?mot=ecole`, `/api` readiness, and `/s/<test-token>` over the VM port; never
    expose the repo root dotfiles. Rich external previews require production HTTPS — on the lab VM
    verify OG/Twitter meta tags and local share fallbacks only.
 

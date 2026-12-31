@@ -1,0 +1,362 @@
+{
+  "schemaVersion": 1,
+  "id": "a1-vocabulary-basics",
+  "learningLanguage": "fr",
+  "title": "Vocabulaire — la vie quotidienne (A1)",
+  "description": "Mots essentiels du niveau A1 : l’école, la famille, la maison, les aliments, les verbes et les adjectifs courants.",
+  "level": "A1",
+  "skills": ["vocabulary"],
+  "items": [
+    {
+      "id": "vocab-professeur",
+      "type": "vocabulary",
+      "prompt": "Quel nom masculin désigne la personne qui enseigne ?",
+      "data": {
+        "word": "professeur",
+        "partOfSpeech": "noun",
+        "gender": "masculine",
+        "definition": "Personne qui enseigne.",
+        "example": "Le professeur explique la leçon."
+      }
+    },
+    {
+      "id": "vocab-eleve",
+      "type": "vocabulary",
+      "prompt": "Quel nom désigne une personne qui apprend dans une école ?",
+      "data": {
+        "word": "élève",
+        "partOfSpeech": "noun",
+        "definition": "Personne qui apprend dans une école.",
+        "example": "L’élève écoute en classe."
+      }
+    },
+    {
+      "id": "vocab-ecole",
+      "type": "vocabulary",
+      "prompt": "Quel nom féminin désigne l’établissement où l’on apprend ?",
+      "data": {
+        "word": "école",
+        "partOfSpeech": "noun",
+        "gender": "feminine",
+        "definition": "Établissement où l’on apprend.",
+        "example": "Les enfants vont à l’école le matin."
+      }
+    },
+    {
+      "id": "vocab-classe",
+      "type": "vocabulary",
+      "prompt": "Quel nom féminin désigne la salle où les élèves suivent les cours ?",
+      "data": {
+        "word": "classe",
+        "partOfSpeech": "noun",
+        "gender": "feminine",
+        "definition": "Salle où les élèves suivent les cours.",
+        "example": "La classe est lumineuse."
+      }
+    },
+    {
+      "id": "vocab-livre",
+      "type": "vocabulary",
+      "prompt": "Quel nom masculin désigne l’objet fait de pages que l’on lit ?",
+      "data": {
+        "word": "livre",
+        "partOfSpeech": "noun",
+        "gender": "masculine",
+        "definition": "Objet fait de pages que l’on lit.",
+        "example": "Je lis un livre à la bibliothèque."
+      }
+    },
+    {
+      "id": "vocab-cahier",
+      "type": "vocabulary",
+      "prompt": "Quel nom masculin désigne le carnet où l’on écrit ses exercices ?",
+      "data": {
+        "word": "cahier",
+        "partOfSpeech": "noun",
+        "gender": "masculine",
+        "definition": "Carnet où l’on écrit ses exercices.",
+        "example": "Elle écrit dans son cahier."
+      }
+    },
+    {
+      "id": "vocab-table",
+      "type": "vocabulary",
+      "prompt": "Quel nom féminin désigne le meuble avec un plateau où l’on travaille ?",
+      "data": {
+        "word": "table",
+        "partOfSpeech": "noun",
+        "gender": "feminine",
+        "definition": "Meuble avec un plateau où l’on travaille.",
+        "example": "Le livre est posé sur la table."
+      }
+    },
+    {
+      "id": "vocab-chaise",
+      "type": "vocabulary",
+      "prompt": "Quel nom féminin désigne le siège où l’on s’assoit ?",
+      "data": {
+        "word": "chaise",
+        "partOfSpeech": "noun",
+        "gender": "feminine",
+        "definition": "Siège sans accoudoirs pour s’asseoir.",
+        "example": "Il s’assoit sur une chaise."
+      }
+    },
+    {
+      "id": "vocab-fenetre",
+      "type": "vocabulary",
+      "prompt": "Quel nom féminin désigne l’ouverture vitrée qui laisse entrer la lumière ?",
+      "data": {
+        "word": "fenêtre",
+        "partOfSpeech": "noun",
+        "gender": "feminine",
+        "definition": "Ouverture vitrée qui laisse entrer la lumière.",
+        "example": "J’ouvre la fenêtre pour aérer."
+      }
+    },
+    {
+      "id": "vocab-porte",
+      "type": "vocabulary",
+      "prompt": "Quel nom féminin désigne le panneau qui permet d’entrer ou de sortir ?",
+      "data": {
+        "word": "porte",
+        "partOfSpeech": "noun",
+        "gender": "feminine",
+        "definition": "Panneau qui permet d’entrer ou de sortir.",
+        "example": "Ferme la porte, s’il te plaît."
+      }
+    },
+    {
+      "id": "vocab-famille",
+      "type": "vocabulary",
+      "prompt": "Quel nom féminin désigne l’ensemble des parents et des proches ?",
+      "data": {
+        "word": "famille",
+        "partOfSpeech": "noun",
+        "gender": "feminine",
+        "definition": "Ensemble des parents et des proches.",
+        "example": "Ma famille habite à Paris."
+      }
+    },
+    {
+      "id": "vocab-mere",
+      "type": "vocabulary",
+      "prompt": "Quel nom féminin désigne la femme qui est un parent ?",
+      "data": {
+        "word": "mère",
+        "partOfSpeech": "noun",
+        "gender": "feminine",
+        "definition": "Femme qui est un parent.",
+        "example": "Sa mère prépare le dîner."
+      }
+    },
+    {
+      "id": "vocab-pere",
+      "type": "vocabulary",
+      "prompt": "Quel nom masculin désigne l’homme qui est un parent ?",
+      "data": {
+        "word": "père",
+        "partOfSpeech": "noun",
+        "gender": "masculine",
+        "definition": "Homme qui est un parent.",
+        "example": "Son père travaille à l’hôpital."
+      }
+    },
+    {
+      "id": "vocab-frere",
+      "type": "vocabulary",
+      "prompt": "Quel nom masculin désigne le garçon né des mêmes parents ?",
+      "data": {
+        "word": "frère",
+        "partOfSpeech": "noun",
+        "gender": "masculine",
+        "definition": "Garçon né des mêmes parents.",
+        "example": "Mon frère a dix ans."
+      }
+    },
+    {
+      "id": "vocab-soeur",
+      "type": "vocabulary",
+      "prompt": "Quel nom féminin désigne la fille née des mêmes parents ?",
+      "data": {
+        "word": "sœur",
+        "partOfSpeech": "noun",
+        "gender": "feminine",
+        "definition": "Fille née des mêmes parents.",
+        "example": "Ma sœur étudie le français."
+      }
+    },
+    {
+      "id": "vocab-maison",
+      "type": "vocabulary",
+      "prompt": "Quel nom féminin désigne le bâtiment où l’on habite ?",
+      "data": {
+        "word": "maison",
+        "partOfSpeech": "noun",
+        "gender": "feminine",
+        "definition": "Bâtiment où l’on habite.",
+        "example": "Leur maison a un petit jardin."
+      }
+    },
+    {
+      "id": "vocab-ville",
+      "type": "vocabulary",
+      "prompt": "Quel nom féminin désigne un lieu habité avec des rues et des bâtiments ?",
+      "data": {
+        "word": "ville",
+        "partOfSpeech": "noun",
+        "gender": "feminine",
+        "definition": "Lieu habité avec des rues et des bâtiments.",
+        "example": "Lyon est une grande ville."
+      }
+    },
+    {
+      "id": "vocab-pays",
+      "type": "vocabulary",
+      "prompt": "Quel nom masculin désigne le territoire d’une nation ?",
+      "data": {
+        "word": "pays",
+        "partOfSpeech": "noun",
+        "gender": "masculine",
+        "definition": "Territoire d’une nation.",
+        "example": "La France est un pays d’Europe."
+      }
+    },
+    {
+      "id": "vocab-pain",
+      "type": "vocabulary",
+      "prompt": "Quel nom masculin désigne l’aliment fait de farine et d’eau ?",
+      "data": {
+        "word": "pain",
+        "partOfSpeech": "noun",
+        "gender": "masculine",
+        "definition": "Aliment fait de farine et d’eau.",
+        "example": "J’achète du pain à la boulangerie."
+      }
+    },
+    {
+      "id": "vocab-pomme",
+      "type": "vocabulary",
+      "prompt": "Quel nom féminin désigne le fruit rond et sucré du pommier ?",
+      "data": {
+        "word": "pomme",
+        "partOfSpeech": "noun",
+        "gender": "feminine",
+        "definition": "Fruit rond et sucré qui pousse sur un pommier.",
+        "example": "Il mange une pomme au goûter."
+      }
+    },
+    {
+      "id": "vocab-soleil",
+      "type": "vocabulary",
+      "prompt": "Quel nom masculin désigne l’astre qui éclaire et réchauffe la Terre ?",
+      "data": {
+        "word": "soleil",
+        "partOfSpeech": "noun",
+        "gender": "masculine",
+        "definition": "Astre qui éclaire et réchauffe la Terre.",
+        "example": "Le soleil brille ce matin."
+      }
+    },
+    {
+      "id": "vocab-heure",
+      "type": "vocabulary",
+      "prompt": "Quel nom féminin désigne une durée de soixante minutes ?",
+      "data": {
+        "word": "heure",
+        "partOfSpeech": "noun",
+        "gender": "feminine",
+        "definition": "Durée de soixante minutes.",
+        "example": "Le cours dure une heure."
+      }
+    },
+    {
+      "id": "vocab-manger",
+      "type": "vocabulary",
+      "prompt": "Quel verbe signifie « prendre de la nourriture » ?",
+      "data": {
+        "word": "manger",
+        "partOfSpeech": "verb",
+        "definition": "Prendre de la nourriture.",
+        "example": "Nous mangeons à midi."
+      }
+    },
+    {
+      "id": "vocab-boire",
+      "type": "vocabulary",
+      "prompt": "Quel verbe signifie « avaler un liquide » ?",
+      "data": {
+        "word": "boire",
+        "partOfSpeech": "verb",
+        "definition": "Avaler un liquide.",
+        "example": "Je bois un verre d’eau."
+      }
+    },
+    {
+      "id": "vocab-parler",
+      "type": "vocabulary",
+      "prompt": "Quel verbe signifie « s’exprimer avec des mots » ?",
+      "data": {
+        "word": "parler",
+        "partOfSpeech": "verb",
+        "definition": "S’exprimer avec des mots.",
+        "example": "Elle parle français et anglais."
+      }
+    },
+    {
+      "id": "vocab-habiter",
+      "type": "vocabulary",
+      "prompt": "Quel verbe signifie « vivre dans un lieu » ?",
+      "data": {
+        "word": "habiter",
+        "partOfSpeech": "verb",
+        "definition": "Vivre dans un lieu.",
+        "example": "Ils habitent près de l’école."
+      }
+    },
+    {
+      "id": "vocab-grand",
+      "type": "vocabulary",
+      "prompt": "Quel adjectif masculin signifie « qui a une taille élevée » ?",
+      "data": {
+        "word": "grand",
+        "partOfSpeech": "adjective",
+        "definition": "Qui a une taille élevée.",
+        "example": "Son frère est très grand."
+      }
+    },
+    {
+      "id": "vocab-petit",
+      "type": "vocabulary",
+      "prompt": "Quel adjectif masculin signifie « qui a une taille réduite » ?",
+      "data": {
+        "word": "petit",
+        "partOfSpeech": "adjective",
+        "definition": "Qui a une taille réduite.",
+        "example": "Un petit verre d’eau, s’il vous plaît."
+      }
+    },
+    {
+      "id": "vocab-heureux",
+      "type": "vocabulary",
+      "prompt": "Quel adjectif masculin signifie « qui ressent de la joie » ?",
+      "data": {
+        "word": "heureux",
+        "partOfSpeech": "adjective",
+        "definition": "Qui ressent de la joie.",
+        "example": "Les enfants sont heureux de jouer."
+      }
+    },
+    {
+      "id": "vocab-aujourdhui",
+      "type": "vocabulary",
+      "prompt": "Quel adverbe désigne le jour où nous sommes ?",
+      "data": {
+        "word": "aujourd’hui",
+        "partOfSpeech": "adverb",
+        "definition": "Le jour où nous sommes.",
+        "example": "Aujourd’hui, nous allons à l’école."
+      }
+    }
+  ]
+}

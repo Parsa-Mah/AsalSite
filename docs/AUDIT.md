@@ -3,8 +3,9 @@
 This file records development-time OpenCode tooling and AI-injection hardening, separate from the
 site's own (currently minimal) security surface. The site is a static HTML/CSS/JS bilingual
 teacher page with a static `/learn` landing/login shell (no backend yet; the login preview is
-disabled), so the main risks today are repo/tooling trust and future app features (active forms,
-backend, AI).
+disabled), a standalone static French Wordle prototype, and a static dictionary page for Wordle
+answers (Dicode definitions embedded locally; no statistics, storage, or network calls), so the
+main risks today are repo/tooling trust and future app features (active forms, backend, AI).
 
 ## Trust boundary and injection threat model
 
@@ -149,6 +150,19 @@ Layered options evaluated earlier for the reference project (2026-12-18), still 
   the git push/fetch/pull allow) were applied via staged files in `/tmp/opencode/` because the
   self-lock blocked edit tools; the current files are locked again. The first push used a staged
   one-time script before push became allowed by policy.
+
+## Validation performed (2026-12-31 Wordle, content packs, dictionary)
+
+- `node --check` passed for `assets/js/{script,i18n,wordle,wordle-words,dictionary,dictionary-words}.js`;
+  `node scripts/check-i18n.mjs` (2 locales), `node scripts/check-content.mjs` (1 language, 2 packs),
+  `node scripts/check-dictionary.mjs` (1,352 entries/2,755 senses, headwords aligned),
+  and `python3 scripts/check-links.py` on all 9 Markdown docs passed.
+- Headless Chrome/CDP checks covered Wordle guessing (repeated letters, invalid, win, lose, restart,
+  keyboard focus, answer links, no storage) and dictionary lookup (accents/uppercase, `VIENS` form,
+  empty/missing states, no console errors/storage) at 1366×768, 1280×800, 390px, light/dark, and
+  `file://`. Anti-UI-slop finish gate passed; reviewer, security, docs-sync, and UI subagents were
+  run on the final diff/screenshots. `scripts/deploy-vm.sh` was statically reviewed (not executed;
+  SSH/deploy stays user-run outside OpenCode).
 
 ## Open items
 

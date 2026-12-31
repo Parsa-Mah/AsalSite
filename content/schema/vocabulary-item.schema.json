@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AsalSite vocabulary item data",
+  "description": "Shape of the data object for items with type \"vocabulary\" in content/<learningLanguage>/packs/<id>.json. The prompt carries the learner-facing instruction; the data object carries the target word and its lexical information.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["word", "partOfSpeech", "definition"],
+  "properties": {
+    "word": {
+      "type": "string",
+      "minLength": 1
+    },
+    "partOfSpeech": {
+      "enum": [
+        "noun",
+        "verb",
+        "adjective",
+        "adverb",
+        "pronoun",
+        "determiner",
+        "preposition",
+        "conjunction",
+        "interjection",
+        "expression"
+      ]
+    },
+    "gender": {
+      "enum": ["masculine", "feminine"]
+    },
+    "definition": {
+      "type": "string",
+      "minLength": 1
+    },
+    "example": {
+      "type": "string",
+      "minLength": 1
+    },
+    "acceptedAnswers": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "explanation": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

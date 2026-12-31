@@ -52,14 +52,31 @@ fi
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$REPO_ROOT"
 
-for required_dir in en learn assets assets/css assets/js assets/i18n; do
+DEPLOY_FILES=(
+  index.html
+  en/index.html
+  learn/index.html
+  learn/wordle/index.html
+  learn/dictionnaire/index.html
+  assets/css/styles.css
+  assets/js/script.js
+  assets/js/i18n.js
+  assets/js/wordle.js
+  assets/js/wordle-words.js
+  assets/js/dictionary.js
+  assets/js/dictionary-words.js
+  assets/i18n/fr.json
+  assets/i18n/en.json
+)
+
+for required_dir in en learn learn/wordle learn/dictionnaire assets assets/css assets/js assets/i18n; do
   if [ ! -d "$required_dir" ] || [ -L "$required_dir" ]; then
     echo "Missing or unsafe required directory (symlinks refused): $required_dir" >&2
     exit 1
   fi
 done
 
-for required_file in index.html en/index.html learn/index.html assets/css/styles.css assets/js/script.js assets/js/i18n.js assets/i18n/fr.json assets/i18n/en.json; do
+for required_file in "${DEPLOY_FILES[@]}"; do
   if [ ! -f "$required_file" ] || [ -L "$required_file" ]; then
     echo "Missing or unsafe required file (symlinks refused): $required_file" >&2
     exit 1
@@ -188,13 +205,13 @@ if [ -L "$STAGING" ] || [ ! -d "$STAGING" ]; then
   echo "Staging directory is missing or unsafe" >&2
   exit 1
 fi
-for staging_dir in en learn assets assets/css assets/js assets/i18n; do
+for staging_dir in en learn learn/wordle learn/dictionnaire assets assets/css assets/js assets/i18n; do
   if [ ! -d "$STAGING/$staging_dir" ] || [ -L "$STAGING/$staging_dir" ]; then
     echo "Staging directory is missing or unsafe: $staging_dir" >&2
     exit 1
   fi
 done
-for staging_file in index.html en/index.html learn/index.html assets/css/styles.css assets/js/script.js assets/js/i18n.js assets/i18n/fr.json assets/i18n/en.json; do
+for staging_file in index.html en/index.html learn/index.html learn/wordle/index.html learn/dictionnaire/index.html assets/css/styles.css assets/js/script.js assets/js/i18n.js assets/js/wordle.js assets/js/wordle-words.js assets/js/dictionary.js assets/js/dictionary-words.js assets/i18n/fr.json assets/i18n/en.json; do
   if [ ! -f "$STAGING/$staging_file" ] || [ -L "$STAGING/$staging_file" ]; then
     echo "Staging file is missing or unsafe: $staging_file" >&2
     exit 1
@@ -293,22 +310,28 @@ if [ -d "$WEBROOT" ] && [ ! -f "$WEBROOT_MARKER" ] && [ -n "$(ls -A "$WEBROOT")"
   exit 1
 fi
 
-for webroot_entry in "$WEBROOT/en" "$WEBROOT/learn" "$WEBROOT/assets" "$WEBROOT/assets/css" "$WEBROOT/assets/js" "$WEBROOT/assets/i18n"; do
+for webroot_entry in "$WEBROOT/en" "$WEBROOT/learn" "$WEBROOT/learn/wordle" "$WEBROOT/learn/dictionnaire" "$WEBROOT/assets" "$WEBROOT/assets/css" "$WEBROOT/assets/js" "$WEBROOT/assets/i18n"; do
   if [ -L "$webroot_entry" ] || { [ -e "$webroot_entry" ] && [ ! -d "$webroot_entry" ]; }; then
     echo "Refusing unsafe webroot entry: $webroot_entry" >&2
     exit 1
   fi
 done
 
-install -d -m 0755 "$WEBROOT" "$WEBROOT/en" "$WEBROOT/learn" "$WEBROOT/assets/css" "$WEBROOT/assets/js" "$WEBROOT/assets/i18n"
+install -d -m 0755 "$WEBROOT" "$WEBROOT/en" "$WEBROOT/learn" "$WEBROOT/learn/wordle" "$WEBROOT/learn/dictionnaire" "$WEBROOT/assets/css" "$WEBROOT/assets/js" "$WEBROOT/assets/i18n"
 printf '%s\n' "$MANAGED_MARKER" > "$WEBROOT_MARKER"
 chmod 0644 "$WEBROOT_MARKER"
 install -m 0644 "$STAGING/index.html" "$WEBROOT/index.html"
 install -m 0644 "$STAGING/en/index.html" "$WEBROOT/en/index.html"
 install -m 0644 "$STAGING/learn/index.html" "$WEBROOT/learn/index.html"
+install -m 0644 "$STAGING/learn/wordle/index.html" "$WEBROOT/learn/wordle/index.html"
+install -m 0644 "$STAGING/learn/dictionnaire/index.html" "$WEBROOT/learn/dictionnaire/index.html"
 install -m 0644 "$STAGING/assets/css/styles.css" "$WEBROOT/assets/css/styles.css"
 install -m 0644 "$STAGING/assets/js/script.js" "$WEBROOT/assets/js/script.js"
 install -m 0644 "$STAGING/assets/js/i18n.js" "$WEBROOT/assets/js/i18n.js"
+install -m 0644 "$STAGING/assets/js/wordle.js" "$WEBROOT/assets/js/wordle.js"
+install -m 0644 "$STAGING/assets/js/wordle-words.js" "$WEBROOT/assets/js/wordle-words.js"
+install -m 0644 "$STAGING/assets/js/dictionary.js" "$WEBROOT/assets/js/dictionary.js"
+install -m 0644 "$STAGING/assets/js/dictionary-words.js" "$WEBROOT/assets/js/dictionary-words.js"
 install -m 0644 "$STAGING/assets/i18n/fr.json" "$WEBROOT/assets/i18n/fr.json"
 install -m 0644 "$STAGING/assets/i18n/en.json" "$WEBROOT/assets/i18n/en.json"
 
@@ -362,7 +385,7 @@ server {
     charset utf-8;
     disable_symlinks on;
 
-    add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" always;
+    add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" always;
     add_header X-Content-Type-Options "nosniff" always;
     add_header Referrer-Policy "strict-origin-when-cross-origin" always;
     add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
@@ -424,7 +447,7 @@ if ! [[ "$REMOTE_TMP" =~ ^/tmp/asal-deploy\.[A-Za-z0-9]+$ ]]; then
   exit 1
 fi
 
-tar -czf - -C "$REPO_ROOT" index.html en learn assets -C "$LOCAL_TMP" install-remote.sh \
+tar -czf - -C "$REPO_ROOT" "${DEPLOY_FILES[@]}" -C "$LOCAL_TMP" install-remote.sh \
   | ssh "${SSH_OPTS[@]}" "$TARGET" "tar -xzf - -C '$REMOTE_TMP'"
 
 ssh "${SSH_OPTS[@]}" -t "$TARGET" \
@@ -437,5 +460,7 @@ echo "AsalSite static preview is live:"
 echo "  http://$PUBLIC_HOST:$DEPLOYED_PORT/"
 echo "  http://$PUBLIC_HOST:$DEPLOYED_PORT/en/"
 echo "  http://$PUBLIC_HOST:$DEPLOYED_PORT/learn/"
+echo "  http://$PUBLIC_HOST:$DEPLOYED_PORT/learn/wordle/"
+echo "  http://$PUBLIC_HOST:$DEPLOYED_PORT/learn/dictionnaire/"
 echo
 echo "Re-run this script after local edits to update the preview; the existing port is reused."

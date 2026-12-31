@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f8f2e8" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#191714" media="(prefers-color-scheme: dark)" />
+  <meta name="description" content="Jeu d’essai : devinez un mot français de cinq lettres en six essais. Aucune statistique n’est enregistrée." />
+  <title>Devinez le mot — Asal Mahtab</title>
+  <link rel="stylesheet" href="../../assets/css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+
+  <header class="site-header">
+    <a class="brand" href="../../index.html" translate="no">Asal Mahtab</a>
+
+    <nav id="site-nav" class="site-nav" aria-label="Navigation principale">
+      <a href="../index.html">L’entraînement</a>
+      <a href="../../index.html#cours">Les cours</a>
+      <a href="../../index.html#contact">Contact</a>
+    </nav>
+
+    <div class="header-tools">
+      <nav class="lang-switch" aria-label="Langue">
+        <span class="lang-current" lang="fr" aria-current="true">FR</span>
+        <span class="lang-sep" aria-hidden="true">/</span>
+        <a href="../../en/index.html" lang="en" hreflang="en">EN</a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        Menu
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="wordle-main" tabindex="-1">
+    <div class="wordle-layout">
+      <div class="wordle-head">
+        <p class="eyebrow">Jeu d’essai · Vocabulaire</p>
+        <h1>Devinez le mot.</h1>
+        <p class="lede">
+          Un mot français de cinq lettres, six essais. Les accents ne sont pas nécessaires.
+        </p>
+      </div>
+
+      <section class="wordle-game" aria-labelledby="game-title">
+        <h2 id="game-title" class="visually-hidden">Grille de jeu</h2>
+        <ol
+          id="wordle-board"
+          class="wordle-board"
+          role="list"
+          aria-label="Grille de jeu : six essais de cinq lettres"
+          hidden
+        ></ol>
+        <p id="wordle-status" class="wordle-status" role="status" aria-live="polite" hidden>
+          Proposez un premier mot de cinq lettres.
+        </p>
+        <noscript>
+          <p class="wordle-status">Ce jeu interactif a besoin de JavaScript. Activez JavaScript pour jouer.</p>
+        </noscript>
+        <div id="wordle-keyboard" class="wordle-keyboard" role="group" aria-label="Clavier à l’écran" hidden></div>
+        <div class="wordle-actions" hidden>
+          <button id="wordle-new" class="button button-ghost" type="button">Nouvelle partie</button>
+        </div>
+      </section>
+
+      <aside class="wordle-aside" aria-labelledby="rules-title">
+        <h2 id="rules-title" class="wordle-aside-title">Comment jouer</h2>
+        <p class="wordle-aside-text">
+          Chaque essai doit être un mot de cinq lettres accepté par la liste.
+        </p>
+        <ul class="wordle-legend" role="list">
+          <li>
+            <span class="wordle-tile" data-state="correct" aria-hidden="true">M</span>
+            <span><strong>Bien placée</strong> : la lettre est dans le mot, à la bonne place.</span>
+          </li>
+          <li>
+            <span class="wordle-tile" data-state="present" aria-hidden="true">O</span>
+            <span><strong>Mal placée</strong> : la lettre est dans le mot, mais ailleurs.</span>
+          </li>
+          <li>
+            <span class="wordle-tile" data-state="absent" aria-hidden="true">T</span>
+            <span><strong>Absente</strong> : la lettre n’est pas dans le mot.</span>
+          </li>
+        </ul>
+        <p class="wordle-note">
+          Prototype en invité&nbsp;: aucune statistique n’est enregistrée. Les mots viennent de
+          <a href="https://github.com/verbarium/french-word-games" rel="noopener noreferrer">Mot Valide (motvalide.fr), avec Lexique 3.83 et wordfreq</a>,
+          sous licence <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC&nbsp;BY-SA&nbsp;4.0</a>.
+          À la fin de la partie, le mot réponse ouvre sa définition (Dicode, CC&nbsp;BY-SA&nbsp;4.0).
+        </p>
+        <p class="wordle-back"><a href="../index.html">Retour à l’espace d’entraînement</a></p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      © <span id="year">2026</span> Asal Mahtab ·
+      <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license">Site sous licence CC&nbsp;BY&#8209;NC&nbsp;4.0</a>,
+      sauf les listes de mots et les définitions du dictionnaire, sous
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC&nbsp;BY-SA&nbsp;4.0</a>
+    </p>
+  </footer>
+
+  <script src="../../assets/js/script.js"></script>
+  <script src="../../assets/js/wordle-words.js"></script>
+  <script src="../../assets/js/wordle.js"></script>
+</body>
+</html>

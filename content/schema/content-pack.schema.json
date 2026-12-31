@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "AsalSite learning content pack",
-  "description": "One content pack for a learning language, stored at content/<learningLanguage>/packs/<id>.json. Game-specific item payloads live in each item's data object; payload schemas for the first game types (conjugation, vocabulary) and the packs themselves will be added in Phase 2 (none exist yet).",
+  "description": "One content pack for a learning language, stored at content/<learningLanguage>/packs/<id>.json. Game-specific item payloads live in each item's data object; conjugation and vocabulary data shapes are defined in conjugation-item.schema.json and vocabulary-item.schema.json.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -61,10 +61,6 @@
       "type": "string",
       "pattern": "^[a-z][a-z0-9-]*$"
     },
-    "itemType": {
-      "type": "string",
-      "pattern": "^[a-z][a-z0-9-]*$"
-    },
     "item": {
       "type": "object",
       "additionalProperties": false,
@@ -74,7 +70,7 @@
           "$ref": "#/$defs/slug"
         },
         "type": {
-          "$ref": "#/$defs/itemType"
+          "enum": ["conjugation", "vocabulary"]
         },
         "prompt": {
           "type": "string",
@@ -83,7 +79,41 @@
         "data": {
           "type": "object"
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "conjugation"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "conjugation-item.schema.json"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "vocabulary"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "vocabulary-item.schema.json"
+              }
+            }
+          }
+        }
+      ]
     }
   }
 }

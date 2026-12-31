@@ -8,6 +8,12 @@
   --on-accent: #fffaf2;
   --border: #e4d8c8;
   --control-border: #7f7262;
+  --tile-correct-bg: var(--accent);
+  --tile-correct-fg: var(--on-accent);
+  --tile-present-bg: #f0d9bf;
+  --tile-present-fg: #2b1a0e;
+  --tile-absent-bg: var(--surface);
+  --tile-absent-fg: var(--muted);
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
@@ -30,6 +36,10 @@
     --on-accent: #1d130b;
     --border: #38322a;
     --control-border: #8d7f6f;
+    --tile-present-bg: #5a3a22;
+    --tile-present-fg: #fffaf2;
+    --tile-absent-bg: var(--surface);
+    --tile-absent-fg: var(--muted);
   }
 }
 
@@ -794,8 +804,522 @@ h1 {
   }
 }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.button:disabled,
+.button:disabled:hover,
+.button:disabled:focus-visible {
+  background: var(--bg);
+  border-color: var(--control-border);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.button:disabled:active {
+  transform: none;
+}
+
+.wordle-main {
+  padding-block: clamp(1.5rem, 4vw, 3rem) 3rem;
+}
+
+.wordle-head {
+  max-width: 40rem;
+}
+
+.wordle-head h1 {
+  font-size: clamp(2.3rem, 6vw, 3.6rem);
+}
+
+.wordle-head .lede {
+  margin-top: 1rem;
+}
+
+.wordle-layout {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.5rem, 5vw, 2.25rem);
+}
+
+.wordle-game {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  width: 100%;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.wordle-board {
+  display: grid;
+  gap: 0.4rem;
+  width: min(100%, 20rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wordle-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.wordle-tile {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: clamp(1.35rem, 6vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  user-select: none;
+}
+
+.wordle-tile[data-state="filled"] {
+  border-color: var(--control-border);
+}
+
+.wordle-tile[data-state="correct"] {
+  border-color: var(--tile-correct-bg);
+  background: var(--tile-correct-bg);
+  color: var(--tile-correct-fg);
+}
+
+.wordle-tile[data-state="present"] {
+  border: 2px dashed var(--accent);
+  background: var(--tile-present-bg);
+  color: var(--tile-present-fg);
+}
+
+.wordle-tile[data-state="absent"] {
+  border: 1px dotted var(--control-border);
+  background: var(--tile-absent-bg);
+  color: var(--tile-absent-fg);
+}
+
+.wordle-status {
+  min-height: calc(2 * 1.6em);
+  margin: 0;
+  max-width: 26rem;
+  color: var(--text);
+  font-size: 0.95rem;
+  text-align: center;
+  text-wrap: pretty;
+}
+
+.wordle-status a {
+  color: var(--accent);
+  font-weight: 600;
+  text-underline-offset: 0.15em;
+}
+
+.wordle-keyboard {
+  display: grid;
+  gap: 0.35rem;
+  width: 100%;
+  max-width: 27rem;
+}
+
+.wordle-key-row {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 0.3rem;
+}
+
+.wordle-key {
+  min-width: 0;
+  min-height: 3rem;
+  padding: 0.2rem;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 140ms ease, border-color 140ms ease,
+    color 140ms ease, transform 140ms var(--ease-out);
+}
+
+.wordle-key--wide {
+  grid-column: span 2;
+  font-size: 0.74rem;
+  letter-spacing: 0.01em;
+}
+
+.wordle-key:hover,
+.wordle-key:focus-visible {
+  border-color: var(--muted);
+  background: var(--bg);
+}
+
+.wordle-key:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline-offset: 1px;
+}
+
+.wordle-key:active {
+  transform: scale(0.97);
+}
+
+.wordle-key[data-state="correct"] {
+  border-color: var(--tile-correct-bg);
+  background: var(--tile-correct-bg);
+  color: var(--tile-correct-fg);
+}
+
+.wordle-key[data-state="present"] {
+  border: 1px dashed var(--accent);
+  background: var(--tile-present-bg);
+  color: var(--tile-present-fg);
+}
+
+.wordle-key[data-state="absent"] {
+  border-style: dotted;
+  border-color: var(--control-border);
+  background: var(--tile-absent-bg);
+  color: var(--tile-absent-fg);
+}
+
+.wordle-key:disabled {
+  cursor: not-allowed;
+}
+
+.wordle-actions {
+  display: flex;
+  justify-content: center;
+}
+
+.wordle-aside {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+  padding-top: 0.25rem;
+}
+
+.wordle-aside-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 3vw, 1.9rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.wordle-aside-title::before {
+  content: "";
+  display: block;
+  width: 2rem;
+  height: 2px;
+  margin-bottom: 1rem;
+  background: var(--accent);
+}
+
+.wordle-aside-text,
+.wordle-note,
+.wordle-back {
+  margin: 0;
+  max-width: 30rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  text-wrap: pretty;
+}
+
+.wordle-legend {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wordle-legend li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: center;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.wordle-legend .wordle-tile {
+  width: 2.25rem;
+  font-size: 1.05rem;
+}
+
+.wordle-note {
+  padding-left: 1rem;
+  border-left: 2px solid var(--accent);
+  font-size: 0.88rem;
+}
+
+.wordle-back a {
+  font-weight: 600;
+  text-underline-offset: 0.18em;
+}
+
+@keyframes wordle-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-0.25rem);
+  }
+  75% {
+    transform: translateX(0.25rem);
+  }
+}
+
+.wordle-row.is-shaking {
+  animation: wordle-shake 220ms ease-in-out;
+}
+
+@media (max-width: 820px) {
+  .wordle-aside {
+    max-width: 34rem;
+  }
+}
+
+@media (min-width: 821px) {
+  .wordle-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    grid-template-areas:
+      "game head"
+      "game aside";
+    gap: 1.25rem clamp(1.5rem, 5vw, 3.5rem);
+    align-items: start;
+  }
+
+  .wordle-head {
+    grid-area: head;
+  }
+
+  .wordle-head h1 {
+    font-size: clamp(2.3rem, 4.2vw, 3.2rem);
+  }
+
+  .wordle-head .lede {
+    margin-top: 0.75rem;
+  }
+
+  .wordle-game {
+    grid-area: game;
+    gap: 0.75rem;
+    padding: 1.25rem;
+  }
+
+  .wordle-aside {
+    grid-area: aside;
+    padding-top: 0;
+  }
+
+  .wordle-board {
+    width: min(100%, 20rem, max(14rem, calc((100svh - 31rem) * 0.83)));
+  }
+}
+
+@media (max-width: 560px) {
+  .wordle-game {
+    padding-inline: 0.75rem;
+  }
+
+  .wordle-keyboard {
+    width: calc(100% + 1rem);
+  }
+
+  .wordle-key-row {
+    gap: 0.2rem;
+  }
+}
+
+.dict-main {
+  padding-block: clamp(1.5rem, 4vw, 3rem) 3rem;
+}
+
+.dict-entry {
+  max-width: 46rem;
+  margin-inline: auto;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow-wrap: anywhere;
+}
+
+.dict-word {
+  margin: 0.25rem 0 0.5rem;
+  font-size: clamp(2.2rem, 6vw, 3.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.dict-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 1rem;
+  margin: 0 0 1.75rem;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.dict-pos {
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.dict-level {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.dict-level strong {
+  color: var(--accent);
+  font-size: 0.92rem;
+}
+
+.dict-form {
+  font-size: 0.88rem;
+}
+
+.dict-senses {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+  list-style: none;
+}
+
+.dict-sense {
+  padding-block: 1.15rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.dict-sense-meta {
+  margin: 0 0 0.4rem;
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.dict-gloss {
+  margin: 0 0 0.35rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+  text-wrap: pretty;
+}
+
+.dict-definition {
+  margin: 0;
+  font-size: 1.04rem;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.dict-example {
+  margin: 0.55rem 0 0;
+  color: var(--muted);
+  font-style: italic;
+  text-wrap: pretty;
+}
+
+.dict-synonyms {
+  margin: 0.45rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-wrap: pretty;
+}
+
+.dict-note {
+  margin: 1.25rem 0 0;
+  padding-left: 1rem;
+  max-width: 40rem;
+  border-left: 2px solid var(--accent);
+  color: var(--muted);
+  font-size: 0.88rem;
+  text-wrap: pretty;
+}
+
+.dict-source {
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.dict-back {
+  margin: 1.25rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.dict-back a {
+  text-underline-offset: 0.18em;
+}
+
+.dict-state-text {
+  margin: 1rem 0 0;
+  max-width: 36rem;
+  color: var(--muted);
+  font-size: 1rem;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .button:active {
+  .button:active,
+  .wordle-key:active {
     transform: none;
+  }
+
+  .wordle-key {
+    transition: none;
+  }
+
+  .wordle-row.is-shaking {
+    animation: none;
   }
 }

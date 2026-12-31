@@ -1,0 +1,327 @@
+{
+  "schemaVersion": 1,
+  "id": "a1-conjugation-present",
+  "learningLanguage": "fr",
+  "title": "Conjugaison — présent de l’indicatif (A1)",
+  "description": "Premiers verbes du niveau A1 : parler, être, avoir, aller, faire et finir au présent de l’indicatif.",
+  "level": "A1",
+  "skills": ["conjugation", "grammar"],
+  "items": [
+    {
+      "id": "present-parler-1s",
+      "type": "conjugation",
+      "prompt": "Conjuguez le verbe « parler » au présent de l’indicatif : je ___.",
+      "data": {
+        "verb": "parler",
+        "mood": "indicative",
+        "tense": "present",
+        "person": "1s",
+        "subject": "je",
+        "answer": "parle",
+        "explanation": "Verbe en -er : terminaison -e à la première personne du singulier."
+      }
+    },
+    {
+      "id": "present-parler-2s",
+      "type": "conjugation",
+      "prompt": "Conjuguez le verbe « parler » au présent de l’indicatif : tu ___.",
+      "data": {
+        "verb": "parler",
+        "mood": "indicative",
+        "tense": "present",
+        "person": "2s",
+        "subject": "tu",
+        "answer": "parles"
+      }
+    },
+    {
+      "id": "present-parler-1p",
+      "type": "conjugation",
+      "prompt": "Conjuguez le verbe « parler » au présent de l’indicatif : nous ___.",
+      "data": {
+        "verb": "parler",
+        "mood": "indicative",
+        "tense": "present",
+        "person": "1p",
+        "subject": "nous",
+        "answer": "parlons"
+      }
+    },
+    {
+      "id": "present-parler-3p",
+      "type": "conjugation",
+      "prompt": "Conjuguez le verbe « parler » au présent de l’indicatif : ils ___.",
+      "data": {
+        "verb": "parler",
+        "mood": "indicative",
+        "tense": "present",
+        "person": "3p",
+        "subject": "ils",
+        "answer": "parlent",
+        "explanation": "La terminaison -ent ne se prononce pas."
+      }
+    },
+    {
+      "id": "present-etre-1s",
+      "type": "conjugation",
+      "prompt": "Conjuguez le verbe « être » au présent de l’indicatif : je ___.",
+      "data": {
+        "verb": "être",
+        "mood": "indicative",
+        "tense": "present",
+        "person": "1s",
+        "subject": "je",
+        "answer": "suis"
+      }
+    },
+    {
+      "id": "present-etre-2s",
+      "type": "conjugation",
+      "prompt": "Conjuguez le verbe « être » au présent de l’indicatif : tu ___.",
+      "data": {
+        "verb": "être",
+        "mood": "indicative",
+        "tense": "present",
+        "person": "2s",
+        "subject": "tu",
+        "answer": "es"
+      }
+    },
+    {
+      "id": "present-etre-3s",
+      "type": "conjugation",
+      "prompt": "Conjuguez le verbe « être » au présent de l’indicatif : il ___.",
+      "data": {
+        "verb": "être",
+        "mood": "indicative",
+        "tense": "present",
+        "person": "3s",
+        "subject": "il",
+        "answer": "est"
+      }
+    },
+    {
+      "id": "present-etre-1p",
+      "type": "conjugation",
+      "prompt": "Conjuguez le verbe « être » au présent de l’indicatif : nous ___.",
+      "data": {
+        "verb": "être",
+        "mood": "indicative",
+        "tense": "present",
+        "person": "1p",
+        "subject": "nous",
+        "answer": "sommes"
+      }
+    },
+    {
+      "id": "present-etre-3p",
+      "type": "conjugation",
+      "prompt": "Conjuguez le verbe « être » au présent de l’indicatif : ils ___.",
+      "data": {
+        "verb": "être",
+        "mood": "indicative",
+        "tense": "present",
+        "person": "3p",
+        "subject": "ils",
+        "answer": "sont"
+      }
+    },
+    {
+      "id": "present-avoir-1s",
+      "type": "conjugation",
+      "prompt": "Conjuguez le verbe « avoir » au présent de l’indicatif : j’___.",
+      "data": {
+        "verb": "avoir",
+        "mood": "indicative",
+        "tense": "present",
+        "person": "1s",
+        "subject": "j’",
+        "answer": "ai"
+      }
+    },
+    {
+      "id": "present-avoir-2s",
+      "type": "conjugation",
+      "prompt": "Conjuguez le verbe « avoir » au présent de l’indicatif : tu ___.",
+      "data": {
+        "verb": "avoir",
+        "mood": "indicative",
+        "tense": "present",
+        "person": "2s",
+        "subject": "tu",
+        "answer": "as"
+      }
+    },
+    {
+      "id": "present-avoir-3s",
+      "type": "conjugation",
+      "prompt": "Conjuguez le verbe « avoir » au présent de l’indicatif : il ___.",
+      "data": {
+        "verb": "avoir",
+        "mood": "indicative",
+        "tense": "present",
+        "person": "3s",
+        "subject": "il",
+        "answer": "a"
+      }
+    },
+    {
+      "id": "present-avoir-1p",
+      "type": "conjugation",
+      "prompt": "Conjuguez le verbe « avoir » au présent de l’indicatif : nous ___.",
+      "data": {
+        "verb": "avoir",
+        "mood": "indicative",
+        "tense": "present",
+        "person": "1p",
+        "subject": "nous",
+        "answer": "avons"
+      }
+    },
+    {
+      "id": "present-avoir-3p",
+      "type": "conjugation",
+      "prompt": "Conjuguez le verbe « avoir » au présent de l’indicatif : ils ___.",
+      "data": {
+        "verb": "avoir",
+        "mood": "indicative",
+        "tense": "present",
+        "person": "3p",
+        "subject": "ils",
+        "answer": "ont"
+      }
+    },
+    {
+      "id": "present-aller-1s",
+      "type": "conjugation",
+      "prompt": "Conjuguez le verbe « aller » au présent de l’indicatif : je ___.",
+      "data": {
+        "verb": "aller",
+        "mood": "indicative",
+        "tense": "present",
+        "person": "1s",
+        "subject": "je",
+        "answer": "vais"
+      }
+    },
+    {
+      "id": "present-aller-2s",
+      "type": "conjugation",
+      "prompt": "Conjuguez le verbe « aller » au présent de l’indicatif : tu ___.",
+      "data": {
+        "verb": "aller",
+        "mood": "indicative",
+        "tense": "present",
+        "person": "2s",
+        "subject": "tu",
+        "answer": "vas"
+      }
+    },
+    {
+      "id": "present-aller-3s",
+      "type": "conjugation",
+      "prompt": "Conjuguez le verbe « aller » au présent de l’indicatif : il ___.",
+      "data": {
+        "verb": "aller",
+        "mood": "indicative",
+        "tense": "present",
+        "person": "3s",
+        "subject": "il",
+        "answer": "va"
+      }
+    },
+    {
+      "id": "present-aller-1p",
+      "type": "conjugation",
+      "prompt": "Conjuguez le verbe « aller » au présent de l’indicatif : nous ___.",
+      "data": {
+        "verb": "aller",
+        "mood": "indicative",
+        "tense": "present",
+        "person": "1p",
+        "subject": "nous",
+        "answer": "allons"
+      }
+    },
+    {
+      "id": "present-aller-3p",
+      "type": "conjugation",
+      "prompt": "Conjuguez le verbe « aller » au présent de l’indicatif : ils ___.",
+      "data": {
+        "verb": "aller",
+        "mood": "indicative",
+        "tense": "present",
+        "person": "3p",
+        "subject": "ils",
+        "answer": "vont"
+      }
+    },
+    {
+      "id": "present-faire-1s",
+      "type": "conjugation",
+      "prompt": "Conjuguez le verbe « faire » au présent de l’indicatif : je ___.",
+      "data": {
+        "verb": "faire",
+        "mood": "indicative",
+        "tense": "present",
+        "person": "1s",
+        "subject": "je",
+        "answer": "fais"
+      }
+    },
+    {
+      "id": "present-faire-1p",
+      "type": "conjugation",
+      "prompt": "Conjuguez le verbe « faire » au présent de l’indicatif : nous ___.",
+      "data": {
+        "verb": "faire",
+        "mood": "indicative",
+        "tense": "present",
+        "person": "1p",
+        "subject": "nous",
+        "answer": "faisons"
+      }
+    },
+    {
+      "id": "present-faire-3p",
+      "type": "conjugation",
+      "prompt": "Conjuguez le verbe « faire » au présent de l’indicatif : ils ___.",
+      "data": {
+        "verb": "faire",
+        "mood": "indicative",
+        "tense": "present",
+        "person": "3p",
+        "subject": "ils",
+        "answer": "font"
+      }
+    },
+    {
+      "id": "present-finir-1s",
+      "type": "conjugation",
+      "prompt": "Conjuguez le verbe « finir » au présent de l’indicatif : je ___.",
+      "data": {
+        "verb": "finir",
+        "mood": "indicative",
+        "tense": "present",
+        "person": "1s",
+        "subject": "je",
+        "answer": "finis",
+        "explanation": "Verbe du deuxième groupe : terminaisons -is, -is, -it au singulier."
+      }
+    },
+    {
+      "id": "present-finir-1p",
+      "type": "conjugation",
+      "prompt": "Conjuguez le verbe « finir » au présent de l’indicatif : nous ___.",
+      "data": {
+        "verb": "finir",
+        "mood": "indicative",
+        "tense": "present",
+        "person": "1p",
+        "subject": "nous",
+        "answer": "finissons",
+        "explanation": "Verbe du deuxième groupe : terminaisons -issons, -issez, -issent au pluriel."
+      }
+    }
+  ]
+}
